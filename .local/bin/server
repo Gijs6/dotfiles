@@ -37,7 +37,7 @@ class Handler(SimpleHTTPRequestHandler):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--port", type=int, default=8080)
+    parser.add_argument("--port", type=int, default=8800)
     parser.add_argument("--dir", default=".")
     args = parser.parse_args()
 
@@ -51,27 +51,34 @@ def main():
         print(f"Error: Permission denied accessing directory '{args.dir}'.", file=sys.stderr)
         sys.exit(1)
 
-    # Create HTTP server with error handling
-    try:
-        httpd = HTTPServer(("0.0.0.0", args.port), Handler)
-    except PermissionError:
-        print(f"Error: Cannot bind to port {args.port}.", file=sys.stderr)
-        if args.port < 1024:
-            print("Ports below 1024 require root privileges.", file=sys.stderr)
-            print(f"Try: sudo server --port={args.port}", file=sys.stderr)
-            print("Or use a higher port: server --port=8080", file=sys.stderr)
-        sys.exit(1)
-    except OSError as e:
-        if e.errno == 98:  # EADDRINUSE
-            print(f"Error: Port {args.port} is already in use.", file=sys.stderr)
-            print(f"Try a different port: server --port={args.port + 1}", file=sys.stderr)
-        elif e.errno == 99:  # EADDRNOTAVAIL
-            print(f"Error: Cannot bind to address 0.0.0.0:{args.port}.", file=sys.stderr)
-        else:
-            print(f"Error: {e}", file=sys.stderr)
-        sys.exit(1)
+    # Create HTTP server, auto-incrementing port if already in use
+    port = args.port
+    while port < args.port + 100:
+        try:
+            httpd = HTTPServer(("0.0.0.0", port), Handler)
+            break
+        except PermissionError:
+            print(f"Error: Cannot bind to port {port}.", file=sys.stderr)
+            if port < 1024:
+                print("Ports below 1024 require root privileges.", file=sys.stderr)
+                print(f"Try: sudo server --port={port}", file=sys.stderr)
+                print("Or use a higher port: server --port=8080", file=sys.stderr)
+            sys.exit(1)
+        except OSError as e:
+            if e.errno == 98:  # EADDRINUSE
+                print(f"Port {port} is already in use, trying {port + 1}...", file=sys.stderr)
+                port += 1
+                if port >= args.port + 100:
+                    print(f"Error: No free port found in range {args.port}-{args.port + 99}.", file=sys.stderr)
+                    sys.exit(1)
+            elif e.errno == 99:  # EADDRNOTAVAIL
+                print(f"Error: Cannot bind to address 0.0.0.0:{port}.", file=sys.stderr)
+                sys.exit(1)
+            else:
+                print(f"Error: {e}", file=sys.stderr)
+                sys.exit(1)
 
-    print(f"Serving HTTP on 0.0.0.0 port {args.port} (http://0.0.0.0:{args.port}/) ...")
+    print(f"Serving HTTP on 0.0.0.0 port \033[1m{port}\033[0m (\033[1mhttp://0.0.0.0:{port}/\033[0m) ...")
     print(f"Serving directory: {os.getcwd()}")
 
     # Serve with graceful shutdown
