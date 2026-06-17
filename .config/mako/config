@@ -1,9 +1,9 @@
 font=monospace 13
 width=500
 height=150
-background-color=#0d1117
-text-color=#c9d1d9
-border-color=#bc8cff
+background-color=#0a100d
+text-color=#d6d5c9
+border-color=#bd4cbd
 border-size=2
 border-radius=0
 padding=20
@@ -20,7 +20,7 @@ max-icon-size=64
 icon-location=left
 icon-border-radius=0
 
-progress-color=over #bc8cff
+progress-color=over #bd4cbd
 
 markup=1
 actions=1
@@ -38,19 +38,19 @@ on-button-left=invoke-default-action
 on-button-right=dismiss
 
 [urgency=low]
-border-color=#484f58
+border-color=#3a3d38
 default-timeout=2000
 
 [urgency=normal]
-border-color=#bc8cff
+border-color=#bd4cbd
 
 [urgency=high]
-border-color=#ff7b72
+border-color=#bd4cbd
 default-timeout=5000
 
 [urgency=critical]
-border-color=#ff7b72
-background-color=#0d1117
+border-color=#bd4cbd
+background-color=#0a100d
 border-size=6
 default-timeout=8000
 
@@ -59,9 +59,9 @@ format=<b>%s</b> (%g)\n%b
 
 [hidden]
 format=(%h more notifications)
-border-color=#484f58
-text-color=#484f58
+border-color=#3a3d38
+text-color=#3a3d38
 
 [actionable]
-border-color=#39c5cf
+border-color=#358cd3
 actions=1

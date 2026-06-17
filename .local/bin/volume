@@ -51,6 +51,3 @@ case "${1:-}" in
     ;;
 esac
 
-if [ -n "${WOB_SOCK+set}" ]; then
-  echo $(get_volume) > $WOB_SOCK
-fi 

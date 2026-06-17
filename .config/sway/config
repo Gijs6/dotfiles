@@ -2,14 +2,13 @@ set $mod Mod4
 set $term footclient
 set $menu rofi -show drun
 
-set $bg       #0d1117
-set $fg       #c9d1d9
-set $blue     #58a6ff
-set $cyan     #39c5cf
-set $green    #3fb950
-set $red      #ff7b72
-set $yellow   #ffc300
-set $magenta  #bc8cff
-set $black    #484f58
+set $white    #d6d5c9
+set $black    #0a100d
+set $blue     #358cd3
+set $green    #12aa59
+set $red      #e4403e
+set $yellow   #e7c736
+set $magenta  #bd4cbd
+set $gray     #3a3d38
 
 include ~/.config/sway/config.d/*

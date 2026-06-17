@@ -62,7 +62,7 @@ sudo tar --exclude=/dev \
         --exclude='**/.venv' \
         --exclude='**/node_modules' \
         --exclude="*.iso" \
-        -czvpf "$TMP_ARCHIVE" /
+        -czvpf "$TMP_ARCHIVE" /home/ggijs
 
 echo "Archive created."
 

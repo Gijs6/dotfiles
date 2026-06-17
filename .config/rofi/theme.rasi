@@ -1,24 +1,22 @@
-/* Color palette matching waybar/mako */
 * {
-    color-black:  #0d1117;
-    color-white:  #c9d1d9;
-    color-blue:   #58a6ff;
-    color-purple: #bc8cff;
-    color-cyan:   #39c5cf;
-    color-green:  #3fb950;
-    color-yellow: #ffc300;
-    color-red:    #ff7b72;
-    color-gray:   #484f58;
+    black:  #0a100d;
+    white:  #d6d5c9;
+    blue:   #358cd3;
+    purple: #bd4cbd;
+    green:  #12aa59;
+    yellow: #e7c736;
+    red:    #e4403e;
+    gray:   #3a3d38;
 
     background-color: transparent;
-    text-color:       @color-white;
+    text-color:       @white;
     font:             "monospace 13";
 }
 
 window {
-    background-color: @color-black;
+    background-color: @black;
     border:           2px;
-    border-color:     @color-purple;
+    border-color:     @purple;
     border-radius:    0;
     width:            800px;
     padding:          0;
@@ -34,9 +32,9 @@ mainbox {
 }
 
 inputbar {
-    background-color: @color-black;
+    background-color: @black;
     border:           0 0 2px 0;
-    border-color:     @color-gray;
+    border-color:     @gray;
     padding:          8px 12px;
     spacing:          8px;
     children:         [ prompt, entry ];
@@ -44,21 +42,21 @@ inputbar {
 
 prompt {
     background-color: transparent;
-    text-color:       @color-purple;
+    text-color:       @purple;
     padding:          0;
 }
 
 entry {
     background-color: transparent;
-    text-color:       @color-white;
+    text-color:       @white;
     placeholder:      "search...";
-    placeholder-color: @color-gray;
+    placeholder-color: @gray;
     padding:          0;
     cursor:           text;
 }
 
 listview {
-    background-color: @color-black;
+    background-color: @black;
     lines:            15;
     columns:          1;
     scrollbar:        false;
@@ -78,27 +76,27 @@ element {
 }
 
 element selected.normal {
-    background-color: #161b22;
-    border-color:     @color-purple;
-    text-color:       @color-white;
+    background-color: #141b16;
+    border-color:     @purple;
+    text-color:       @white;
 }
 
 element selected.urgent {
-    background-color: #161b22;
-    border-color:     @color-red;
+    background-color: #141b16;
+    border-color:     @purple;
 }
 
 element selected.active {
-    background-color: #161b22;
-    border-color:     @color-cyan;
+    background-color: #141b16;
+    border-color:     @blue;
 }
 
 element normal.urgent {
-    text-color: @color-red;
+    text-color: @purple;
 }
 
 element normal.active {
-    text-color: @color-cyan;
+    text-color: @blue;
 }
 
 element-icon {
@@ -115,9 +113,9 @@ element-text {
 }
 
 modeswitcher {
-    background-color: #161b22;
+    background-color: #141b16;
     border:           2px 0 0 0;
-    border-color:     @color-gray;
+    border-color:     @gray;
     orientation:      horizontal;
     spacing:          0;
     expand:           false;
@@ -125,7 +123,7 @@ modeswitcher {
 
 button {
     background-color: transparent;
-    text-color:       @color-white;
+    text-color:       @white;
     padding:          8px 12px;
     border:           3px 0 0 0;
     border-color:     transparent;
@@ -135,18 +133,18 @@ button {
 
 button selected {
     background-color: transparent;
-    text-color:       @color-purple;
-    border-color:     @color-purple;
+    text-color:       @purple;
+    border-color:     @purple;
 }
 
 message {
-    background-color: @color-black;
+    background-color: @black;
     border:           2px 0 0 0;
-    border-color:     @color-gray;
+    border-color:     @gray;
     padding:          6px 12px;
 }
 
 textbox {
     background-color: transparent;
-    text-color:       @color-yellow;
+    text-color:       @yellow;
 }

@@ -1,21 +1,21 @@
-color=0d1117
+color=0a100d
 
 indicator-radius=100
 indicator-thickness=10
 indicator-idle-visible
 
-inside-color=0d1117
-inside-clear-color=ffc300
-inside-ver-color=39c5cf
-inside-wrong-color=ff7b72
+inside-color=0a100d
+inside-clear-color=e7c736
+inside-ver-color=358cd3
+inside-wrong-color=e4403e
 
-ring-color=484f58
-ring-clear-color=ffc300
-ring-ver-color=58a6ff
-ring-wrong-color=ff7b72
+ring-color=3a3d38
+ring-clear-color=e7c736
+ring-ver-color=358cd3
+ring-wrong-color=e4403e
 
-key-hl-color=58a6ff
-bs-hl-color=ff7b72
+key-hl-color=358cd3
+bs-hl-color=bd4cbd
 
 text-color=00000000
 text-clear-color=00000000

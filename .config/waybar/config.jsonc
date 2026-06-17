@@ -85,7 +85,7 @@
         "format-full": "FUL",
         "states": {
             "warning": 30,
-            "critical": 15,
+            "critical": 25,
         },
         "format-time": "{H}h{m}m",
         "interval": 5,

@@ -7,8 +7,8 @@ default_border pixel 1
 default_orientation auto
 workspace_layout default
 
-client.focused          $magenta  $magenta  $bg       $magenta
-client.unfocused        $black    $bg       $fg       $black
+client.focused          $magenta  $magenta  $black    $magenta
+client.unfocused        $gray     $black    $white    $gray
 
 bar {
   mode invisible

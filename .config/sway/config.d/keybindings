@@ -26,10 +26,9 @@ bindsym $mod+period exec rofimoji
 bindsym $mod+b exec rofi-bluetooth
 
 bindsym $mod+l exec swaylock
-bindsym $mod+r exec "killall -q waybar mako; swaymsg reload; waybar & mako &"
-bindsym $mod+Shift+r exec systemctl reboot
-bindsym $mod+Shift+p exec systemctl poweroff
-bindsym $mod+Shift+h exec systemctl suspend
+bindsym $mod+r exec "killall -q waybar mako kanshi; swaymsg reload; waybar & mako & kanshi &"
+bindsym $mod+Shift+e exec nwg-bar
 
 bindsym Print exec screenshot
 bindsym $mod+Shift+s exec screenshot
+bindsym $mod+o exec swappy-last

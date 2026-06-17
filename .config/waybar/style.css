@@ -1,13 +1,11 @@
-@define-color color-white #c9d1d9;
-@define-color color-black #0d1117;
-
-@define-color color-blue #58a6ff;
-@define-color color-purple #bc8cff;
-@define-color color-cyan #39c5cf;
-@define-color color-green #3fb950;
-@define-color color-yellow #ffc300;
-@define-color color-red #ff7b72;
-@define-color color-gray #484f58;
+@define-color white #d6d5c9;
+@define-color black #0a100d;
+@define-color blue #358cd3;
+@define-color purple #bd4cbd;
+@define-color green #12aa59;
+@define-color yellow #e7c736;
+@define-color red #e4403e;
+@define-color gray #3a3d38;
 
 * {
     border: none;
@@ -18,8 +16,8 @@
 }
 
 window#waybar {
-    background-color: @color-black;
-    color: @color-white;
+    background-color: @black;
+    color: @white;
 }
 
 #workspaces button,
@@ -35,7 +33,7 @@ window#waybar {
 #network,
 #custom-tailscale {
     padding: 0 5px;
-    color: @color-white;
+    color: @white;
     border-top: 3px solid transparent;
     transition: border-top-color 150ms ease-in-out;
 }
@@ -60,15 +58,15 @@ window#waybar {
 }
 
 #workspaces button:hover {
-    border-top-color: @color-cyan;
+    border-top-color: @blue;
 }
 
 #workspaces button.focused {
-    border-top-color: @color-purple;
+    border-top-color: @purple;
 }
 
 #workspaces button.urgent {
-    border-top-color: @color-red;
+    border-top-color: @red;
 }
 
 #window {
@@ -76,159 +74,154 @@ window#waybar {
     margin: 0 5px;
 }
 
-#clock {
-    border-top-color: @color-purple;
-}
-
 #cpu {
-    border-top-color: @color-green;
+    border-top-color: @green;
 }
 
 #cpu.warning {
-    border-top-color: @color-yellow;
+    border-top-color: @yellow;
 }
 
 #cpu.critical {
-    border-top-color: @color-red;
+    border-top-color: @red;
 }
 
 #memory {
-    border-top-color: @color-green;
+    border-top-color: @green;
 }
 
 #memory.warning {
-    border-top-color: @color-yellow;
+    border-top-color: @yellow;
 }
 
 #memory.critical {
-    border-top-color: @color-red;
+    border-top-color: @red;
 }
 
 #temperature {
-    border-top-color: @color-green;
+    border-top-color: @green;
 }
 
 #temperature.medium {
-    border-top-color: @color-yellow;
+    border-top-color: @yellow;
 }
 
 #temperature.critical {
-    border-top-color: @color-red;
+    border-top-color: @red;
 }
 
 #disk {
-    border-top-color: @color-green;
+    border-top-color: @green;
 }
 
 #disk.warning {
-    border-top-color: @color-yellow;
+    border-top-color: @yellow;
 }
 
 #disk.critical {
-    border-top-color: @color-red;
+    border-top-color: @red;
 }
 
 #battery {
-    border-top-color: @color-green;
-}
-
-#battery.warning:not(.charging) {
-    border-top-color: @color-yellow;
+    border-top-color: @yellow;
 }
 
 #battery.critical:not(.charging) {
-    border-top-color: @color-red;
+    border-top-color: @red;
 }
 
 #battery.plugged {
-    border-top-color: @color-cyan;
+    border-top-color: @blue;
 }
 
 #battery.charging {
-    border-top-color: @color-purple;
+    border-top-color: @green;
 }
 
 #backlight {
-    border-top-color: @color-yellow;
+    border-top-color: @blue;
 }
 
 #pulseaudio,
 #pulseaudio.normal {
-    border-top-color: @color-green;
+    border-top-color: @green;
 }
 
-#pulseaudio.warning,
+#pulseaudio.warning {
+    border-top-color: @yellow;
+}
+
 #pulseaudio.critical {
-    border-top-color: @color-red;
+    border-top-color: @red;
 }
 
 #custom-microphone {
-    border-top-color: @color-green;
+    border-top-color: @green;
 }
 
 #custom-microphone.muted {
-    border-top-color: @color-red;
+    border-top-color: @red;
 }
 
 #custom-microphone.error,
 #custom-microphone.unavailable {
-    border-top-color: @color-white;
+    border-top-color: @yellow;
 }
 
 #bluetooth,
 #bluetooth.on {
-    border-top-color: @color-yellow;
+    border-top-color: @yellow;
 }
 
 #bluetooth.disabled,
 #bluetooth.off,
 #bluetooth.no-controller {
-    border-top-color: @color-white;
+    border-top-color: @red;
 }
 
 #bluetooth.discoverable,
 #bluetooth.discovering,
 #bluetooth.connected.discovering {
-    border-top-color: @color-cyan;
+    border-top-color: @blue;
 }
 
 #bluetooth.pairable,
 #bluetooth.connected.pairable {
-    border-top-color: @color-purple;
+    border-top-color: @blue;
 }
 
 #bluetooth.connected {
-    border-top-color: @color-blue;
+    border-top-color: @blue;
 }
 
 #network {
-    border-top-color: @color-green;
+    border-top-color: @green;
 }
 
 #network.linked {
-    border-top-color: @color-yellow;
+    border-top-color: @yellow;
 }
 
 #network.disconnected {
-    border-top-color: @color-red;
+    border-top-color: @red;
 }
 
 #network.wifi,
 #network.wifi.linked {
-    border-top-color: @color-cyan;
+    border-top-color: @blue;
 }
 
 #network.ethernet,
 #network.ethernet.linked {
-    border-top-color: @color-blue;
+    border-top-color: @blue;
 }
 
 #custom-tailscale {
-    border-top-color: @color-purple;
+    border-top-color: @green;
 }
 
 #custom-tailscale.exit-node {
-    border-top-color: @color-yellow;
+    border-top-color: @red;
 }
 
 #custom-tailscale.disconnected,
@@ -236,9 +229,9 @@ window#waybar {
 #custom-tailscale.error,
 #custom-tailscale.exit-node.error,
 #custom-tailscale.not-installed {
-    border-top-color: @color-red;
+    border-top-color: @red;
 }
 
 #custom-tailscale.unknown {
-    border-top-color: @color-white;
+    border-top-color: @yellow;
 }
