@@ -15,3 +15,4 @@ exec autotiling
 exec wl-paste -t text --watch clipman store --no-persist
 exec foot --server
 exec swayidle -w before-sleep 'swaylock -f'
+exec /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1

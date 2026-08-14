@@ -1,0 +1,22 @@
+[
+  {
+    "label": "Lock",
+    "exec": "swaylock"
+  },
+  {
+    "label": "Logout",
+    "exec": "swaymsg exit"
+  },
+  {
+    "label": "Suspend",
+    "exec": "systemctl suspend"
+  },
+  {
+    "label": "Reboot",
+    "exec": "systemctl reboot"
+  },
+  {
+    "label": "Shutdown",
+    "exec": "systemctl poweroff"
+  }
+]

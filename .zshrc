@@ -70,7 +70,7 @@ compdef _killall killall die
 # -----------------------------
 if [[ "$OS_NAME" == "arch" ]]; then
   if [[ ! -f /tmp/keychain-initialized-$UID ]]; then
-    eval "$(keychain --eval --quiet ~/.ssh/winter ~/.ssh/spring ~/.ssh/summer)"
+    eval "$(keychain --eval --immediate --quiet ~/.ssh/winter ~/.ssh/spring ~/.ssh/summer)"
     systemctl --user import-environment SSH_AUTH_SOCK
     touch /tmp/keychain-initialized-$UID
   fi
@@ -78,7 +78,7 @@ if [[ "$OS_NAME" == "arch" ]]; then
   export SSH_AUTH_SOCK
 
   load-keys() {
-    eval "$(keychain --eval --quiet ~/.ssh/winter ~/.ssh/spring ~/.ssh/summer)"
+    eval "$(keychain --eval --immediate --quiet ~/.ssh/winter ~/.ssh/spring ~/.ssh/summer)"
     systemctl --user import-environment SSH_AUTH_SOCK
     touch /tmp/keychain-initialized-$UID
     source ~/.keychain/$HOST-sh 2>/dev/null
@@ -240,6 +240,10 @@ pls() {
 # Cat and copy to clipboard
 ccat() {
   cat "$1" | tee >(wl-copy)
+}
+
+filesize() {
+  stat -c%s "$1" | numfmt --to=iec --suffix=B
 }
 
 # Extract archives

@@ -28,51 +28,51 @@ for arg in "$@"; do
 done
 
 DATE=$(date +%Y-%m-%d-%H%M%S)
-TMP_ARCHIVE="/tmp/arch-backup-$DATE.tar.gz"
+ARCHIVE_NAME="arch-backup-$DATE.tar.gz"
 
-echo "Creating compressed backup archive $TMP_ARCHIVE..."
-
-sudo tar --exclude=/dev \
-        --exclude=/proc \
-        --exclude=/sys \
-        --exclude=/tmp \
-        --exclude=/run \
-        --exclude=/mnt \
-        --exclude=/media \
-        --exclude=/lost+found \
-        --exclude="$HOME/.local/share" \
-        --exclude="$HOME/.npm" \
-        --exclude="$HOME/.yarn" \
-        --exclude="$HOME/.cargo" \
-        --exclude="$HOME/.nuget" \
-        --exclude="$HOME/.mix" \
-        --exclude="$HOME/.hex" \
-        --exclude="$HOME/.bun" \
-        --exclude="$HOME/.bundle" \
-        --exclude="$HOME/.nv" \
-        --exclude="$HOME/.nvidia-settings-rc" \
-        --exclude="$HOME/.fly" \
-        --exclude="$HOME/tmp" \
-        --exclude="$HOME/.steampath" \
-        --exclude="$HOME/.steampid" \
-        --exclude="$HOME/.wine" \
-        --exclude="$HOME/.xsession-errors*" \
-        --exclude="$HOME/.histfile" \
-        --exclude="$HOME/.zcompdump" \
-        --exclude='**/.venv' \
-        --exclude='**/node_modules' \
-        --exclude="*.iso" \
-        -czvpf "$TMP_ARCHIVE" /home/ggijs
-
-echo "Archive created."
+TAR_CMD=(sudo tar
+        --exclude=/dev
+        --exclude=/proc
+        --exclude=/sys
+        --exclude=/tmp
+        --exclude=/run
+        --exclude=/mnt
+        --exclude=/media
+        --exclude=/lost+found
+        --exclude="$HOME/.local/share"
+        --exclude="$HOME/.npm"
+        --exclude="$HOME/.yarn"
+        --exclude="$HOME/.cargo"
+        --exclude="$HOME/.nuget"
+        --exclude="$HOME/.mix"
+        --exclude="$HOME/.hex"
+        --exclude="$HOME/.bun"
+        --exclude="$HOME/.bundle"
+        --exclude="$HOME/.nv"
+        --exclude="$HOME/.nvidia-settings-rc"
+        --exclude="$HOME/.fly"
+        --exclude="$HOME/tmp"
+        --exclude="$HOME/.steampath"
+        --exclude="$HOME/.steampid"
+        --exclude="$HOME/.wine"
+        --exclude="$HOME/.xsession-errors*"
+        --exclude="$HOME/.histfile"
+        --exclude="$HOME/.zcompdump"
+        --exclude="$HOME/Downloads"
+        --exclude='**/.venv'
+        --exclude='**/node_modules'
+        --exclude="*.iso"
+        -czvpf - /home/ggijs)
 
 if [ "$DEST_TYPE" = "usb" ]; then
     mkdir -p "$DEST_PATH"
-    mv "$TMP_ARCHIVE" "$DEST_PATH/"
-    echo "Backup moved to USB at $DEST_PATH/$(basename "$TMP_ARCHIVE")"
+    echo "Creating backup directly on USB at $DEST_PATH/$ARCHIVE_NAME..."
+    "${TAR_CMD[@]}" > "$DEST_PATH/$ARCHIVE_NAME"
+    echo "Backup written to USB at $DEST_PATH/$ARCHIVE_NAME"
 elif [ "$DEST_TYPE" = "remote" ]; then
-    echo "Transferring backup to remote host $DEST_PATH..."
-    rsync -aHv --progress "$TMP_ARCHIVE" "$DEST_PATH/"
-    rm -f "$TMP_ARCHIVE"
-    echo "Backup transferred to remote host and temporary archive removed."
+    REMOTE_HOST="${DEST_PATH%%:*}"
+    REMOTE_DIR="${DEST_PATH#*:}"
+    echo "Streaming backup directly to $REMOTE_HOST:$REMOTE_DIR/$ARCHIVE_NAME..."
+    "${TAR_CMD[@]}" | ssh "$REMOTE_HOST" "mkdir -p '$REMOTE_DIR' && cat > '$REMOTE_DIR/$ARCHIVE_NAME'"
+    echo "Backup streamed to remote at $REMOTE_HOST:$REMOTE_DIR/$ARCHIVE_NAME"
 fi

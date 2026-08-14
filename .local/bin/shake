@@ -1,0 +1,88 @@
+#!/usr/bin/env bash
+set -eu
+
+_shake_err() {
+  echo "shake: $*" >&2
+  exit 1
+}
+
+_shake_find_root() {
+  local dir="$PWD"
+  while [ "$dir" != "/" ]; do
+    if [ -e "$dir/Shakefile" ]; then
+      echo "$dir"
+      return 0
+    fi
+    dir="$(dirname "$dir")"
+  done
+  return 1
+}
+
+ROOT="$(_shake_find_root)" || _shake_err "no Shakefile found in $PWD or any parent directory."
+cd "$ROOT"
+
+GLOBAL_SHAKEFILE="${XDG_CONFIG_HOME:-$HOME/.config}/shake/Shakefile"
+if [ -f "$GLOBAL_SHAKEFILE" ]; then
+  source "$GLOBAL_SHAKEFILE"
+fi
+
+for _fn in $(compgen -A function g:); do
+  eval "${_fn#g:}() $(declare -f "$_fn" | tail -n +2)"
+done
+unset _fn
+
+PATH="./node_modules/.bin:$PATH"
+
+source ./Shakefile
+
+_shake_list_targets() {
+  local fn local_body global_body source
+  for fn in $(compgen -A function); do
+    case "$fn" in
+      i:*|g:*|__shake_*|_shake_*) continue ;;
+    esac
+    if declare -f "g:$fn" >/dev/null 2>&1; then
+      local_body="$(declare -f "$fn" | tail -n +2)"
+      global_body="$(declare -f "g:$fn" | tail -n +2)"
+      if [ "$local_body" = "$global_body" ]; then
+        source="global"
+      else
+        source="local override"
+      fi
+    else
+      source="local"
+    fi
+    echo "$fn ($source)"
+  done
+}
+
+case "${1:-}" in
+  -h|--help|help)
+    echo "Usage: $(basename "$0") <target> [args...]"
+    echo
+    echo "Targets (in $ROOT):"
+    _shake_list_targets | sort | sed 's/^/  /'
+    exit 0
+    ;;
+  "")
+    if declare -f build >/dev/null 2>&1; then
+      export TARGET=build
+      build
+    else
+      _shake_err "no target given and no default 'build' target defined."
+    fi
+    ;;
+  i:*|g:*|__shake_*|_shake_*)
+    _shake_err "'$1' is not a callable target."
+    ;;
+  *)
+    if declare -f "$1" >/dev/null 2>&1; then
+      export TARGET="$1"
+      target="$1"
+      shift
+      "$target" "$@"
+    else
+      _shake_err "no target '$1' defined."
+    fi
+    ;;
+esac

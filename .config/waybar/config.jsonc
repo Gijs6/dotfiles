@@ -88,7 +88,7 @@
             "critical": 25,
         },
         "format-time": "{H}h{m}m",
-        "interval": 5,
+        "interval": 60,
         "tooltip-format": "Battery: {capacity}%\nTime remaining: {time}\nPower: {power}W"
     },
 
