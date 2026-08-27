@@ -1,0 +1,95 @@
+#!/usr/bin/env bash
+# Create a compressed, timestamped tar snapshot of a directory.
+# Part of the graphite backup system.
+set -euo pipefail
+
+err() { echo "graphite-pack: $*" >&2; exit 1; }
+
+usage() {
+  cat <<'EOF'
+Usage: graphite-pack [options] <source-dir>
+
+Writes  <output>/<name>/graphite-<name>-<timestamp>.tar.<ext>  + a .sha256 sidecar.
+Timestamp format: 20260827_1425  (YYYYMMDD_HHMM, UTC).
+
+Options:
+  -n, --name NAME     archive base name        (default: basename of source)
+  -o, --output DIR    destination directory    (default: .)
+  -f, --format FMT    gz | zst | xz            (default: gz)
+  -l, --level N       compression level        (default: 19 zst, 6 gz, 6 xz)
+  -x, --exclude PAT   tar --exclude pattern    (repeatable)
+      --no-sha        skip the .sha256 sidecar
+  -h, --help          show this help
+
+Examples:
+  graphite-pack ~/.password-store
+  graphite-pack -n passwords -o /srv/backup/passwords /var/lib/vaultwarden/data
+EOF
+}
+
+name=""
+output="."
+format="gz"
+level=""
+sha=1
+excludes=()
+source=""
+
+while [ $# -gt 0 ]; do
+  case "$1" in
+    -n|--name)    name="${2:?}"; shift 2 ;;
+    -o|--output)  output="${2:?}"; shift 2 ;;
+    -f|--format)  format="${2:?}"; shift 2 ;;
+    -l|--level)   level="${2:?}"; shift 2 ;;
+    -x|--exclude) excludes+=("--exclude=${2:?}"); shift 2 ;;
+    --no-sha)     sha=0; shift ;;
+    -h|--help)    usage; exit 0 ;;
+    -*)           err "unknown option: $1" ;;
+    *)            [ -z "$source" ] || err "only one source-dir allowed"; source="$1"; shift ;;
+  esac
+done
+
+[ -n "$source" ] || { usage >&2; exit 1; }
+[ -d "$source" ] || err "not a directory: $source"
+
+case "$format" in
+  zst) ext="tar.zst"; compress=(zstd -T0 -q "-${level:-19}") ; bin=zstd ;;
+  gz)  ext="tar.gz";  compress=(gzip "-${level:-6}")          ; bin=gzip ;;
+  xz)  ext="tar.xz";  compress=(xz -T0 "-${level:-6}")        ; bin=xz   ;;
+  *)   err "unknown format: $format (want zst, gz or xz)" ;;
+esac
+command -v "$bin" >/dev/null 2>&1 || err "$bin is required but not installed"
+
+source="$(cd "$source" && pwd)"           # absolutise
+parent="$(dirname "$source")"
+base="$(basename "$source")"
+[ -n "$name" ] || name="$base"
+
+stamp="$(date -u +%Y%m%d_%H%M)"
+archive="graphite-${name}-${stamp}.${ext}"
+
+destdir="${output}/${name}"
+mkdir -p "$destdir"
+destdir="$(cd "$destdir" && pwd)"
+final="${destdir}/${archive}"
+part="${destdir}/.${archive}.part"
+[ -e "$final" ] && err "already exists: $final"
+
+trap 'rm -f "$part"' EXIT
+
+tar --create \
+    --directory "$parent" \
+    --warning=no-file-changed \
+    "${excludes[@]}" \
+    -- "$base" \
+  | "${compress[@]}" > "$part"
+
+mv "$part" "$final"
+trap - EXIT
+
+if [ "$sha" -eq 1 ]; then
+  ( cd "$destdir" && sha256sum "$archive" > "${archive}.sha256" )
+fi
+
+size="$(du -h "$final" | cut -f1)"
+echo "graphite-pack: wrote $final ($size)"
