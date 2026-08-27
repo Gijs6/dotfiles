@@ -22,8 +22,14 @@ Options:
   -h, --help          show this help
 
 Examples:
+  # -> ./password-store/graphite-password-store-20260827_1425.tar.gz
   graphite-pack ~/.password-store
-  graphite-pack -n passwords -o /srv/backup/passwords /var/lib/vaultwarden/data
+
+  # -> /srv/backup/passwords/graphite-passwords-20260827_1425.tar.gz
+  graphite-pack -n passwords -o /srv/backup /var/lib/vaultwarden/data
+
+  # zstd instead of gzip, exclude a cache dir
+  graphite-pack -n code -o /srv/backup -f zst -x '*/node_modules' ~/code
 EOF
 }
 
