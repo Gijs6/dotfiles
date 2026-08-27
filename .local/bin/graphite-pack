@@ -1,25 +1,23 @@
 #!/usr/bin/env bash
-# Create a compressed, timestamped tar snapshot of a directory.
-# Part of the graphite backup system.
 set -euo pipefail
 
 err() { echo "graphite-pack: $*" >&2; exit 1; }
 
 usage() {
   cat <<'EOF'
-Usage: graphite-pack [options] <source-dir>
+Usage: graphite-pack [-n NAME] [-o DIR] [-x PATTERN]... <source-dir>
 
-Writes  <output>/<name>/graphite-<name>-<timestamp>.tar.<ext>  + a .sha256 sidecar.
+Writes  <output>/<name>/graphite-<name>-<timestamp>.tar.gz  + a .sha256 sidecar.
 Timestamp format: 20260827_1425  (YYYYMMDD_HHMM, UTC).
 
+The run is niced and I/O-deprioritised (nice 19 + ionice idle) so it stays out
+of the way. A progress bar is shown when stderr is a terminal and pv is present.
+
 Options:
-  -n, --name NAME     archive base name        (default: basename of source)
-  -o, --output DIR    destination directory    (default: .)
-  -f, --format FMT    gz | zst | xz            (default: gz)
-  -l, --level N       compression level        (default: 19 zst, 6 gz, 6 xz)
-  -x, --exclude PAT   tar --exclude pattern    (repeatable)
-      --no-sha        skip the .sha256 sidecar
-  -h, --help          show this help
+  -n, --name NAME    archive base name          (default: basename of source)
+  -o, --output DIR   destination directory      (default: .)
+  -x, --exclude PAT  tar --exclude pattern      (repeatable)
+  -h, --help         show this help
 
 Examples:
   # -> ./password-store/graphite-password-store-20260827_1425.tar.gz
@@ -28,16 +26,13 @@ Examples:
   # -> /srv/backup/passwords/graphite-passwords-20260827_1425.tar.gz
   graphite-pack -n passwords -o /srv/backup /var/lib/vaultwarden/data
 
-  # zstd instead of gzip, exclude a cache dir
-  graphite-pack -n code -o /srv/backup -f zst -x '*/node_modules' ~/code
+  # exclude caches
+  graphite-pack -n code -o /srv/backup -x '*/node_modules' ~/code
 EOF
 }
 
 name=""
 output="."
-format="gz"
-level=""
-sha=1
 excludes=()
 source=""
 
@@ -45,10 +40,7 @@ while [ $# -gt 0 ]; do
   case "$1" in
     -n|--name)    name="${2:?}"; shift 2 ;;
     -o|--output)  output="${2:?}"; shift 2 ;;
-    -f|--format)  format="${2:?}"; shift 2 ;;
-    -l|--level)   level="${2:?}"; shift 2 ;;
     -x|--exclude) excludes+=("--exclude=${2:?}"); shift 2 ;;
-    --no-sha)     sha=0; shift ;;
     -h|--help)    usage; exit 0 ;;
     -*)           err "unknown option: $1" ;;
     *)            [ -z "$source" ] || err "only one source-dir allowed"; source="$1"; shift ;;
@@ -57,22 +49,15 @@ done
 
 [ -n "$source" ] || { usage >&2; exit 1; }
 [ -d "$source" ] || err "not a directory: $source"
+command -v gzip >/dev/null 2>&1 || err "gzip is required but not installed"
 
-case "$format" in
-  zst) ext="tar.zst"; compress=(zstd -T0 -q "-${level:-19}") ; bin=zstd ;;
-  gz)  ext="tar.gz";  compress=(gzip "-${level:-6}")          ; bin=gzip ;;
-  xz)  ext="tar.xz";  compress=(xz -T0 "-${level:-6}")        ; bin=xz   ;;
-  *)   err "unknown format: $format (want zst, gz or xz)" ;;
-esac
-command -v "$bin" >/dev/null 2>&1 || err "$bin is required but not installed"
-
-source="$(cd "$source" && pwd)"           # absolutise
+source="$(cd "$source" && pwd)"
 parent="$(dirname "$source")"
 base="$(basename "$source")"
 [ -n "$name" ] || name="$base"
 
 stamp="$(date -u +%Y%m%d_%H%M)"
-archive="graphite-${name}-${stamp}.${ext}"
+archive="graphite-${name}-${stamp}.tar.gz"
 
 destdir="${output}/${name}"
 mkdir -p "$destdir"
@@ -81,21 +66,31 @@ final="${destdir}/${archive}"
 part="${destdir}/.${archive}.part"
 [ -e "$final" ] && err "already exists: $final"
 
+run=(nice -n 19)
+command -v ionice >/dev/null 2>&1 && run+=(ionice -c 3)
+
+pv_cmd=(cat)
+if [ -t 2 ] && command -v pv >/dev/null 2>&1; then
+  pv_cmd=(pv)
+  if size="$(du -sb --apparent-size "${excludes[@]}" "$source" 2>/dev/null | cut -f1)" \
+     && [ -n "$size" ]; then
+    pv_cmd+=(-s "$size")
+  fi
+fi
+
 trap 'rm -f "$part"' EXIT
 
-tar --create \
+"${run[@]}" tar --create \
     --directory "$parent" \
     --warning=no-file-changed \
     "${excludes[@]}" \
     -- "$base" \
-  | "${compress[@]}" > "$part"
+  | "${pv_cmd[@]}" \
+  | "${run[@]}" gzip > "$part"
 
 mv "$part" "$final"
 trap - EXIT
 
-if [ "$sha" -eq 1 ]; then
-  ( cd "$destdir" && sha256sum "$archive" > "${archive}.sha256" )
-fi
+( cd "$destdir" && sha256sum "$archive" > "${archive}.sha256" )
 
-size="$(du -h "$final" | cut -f1)"
-echo "graphite-pack: wrote $final ($size)"
+echo "graphite-pack: wrote $final ($(du -h "$final" | cut -f1))"
