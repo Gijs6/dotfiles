@@ -66,33 +66,12 @@ _killall() {
 compdef _killall killall die
 
 # -----------------------------
-# SSH
-# -----------------------------
-if [[ "$OS_NAME" == "arch" ]]; then
-  if [[ ! -f /tmp/keychain-initialized-$UID ]]; then
-    eval "$(keychain --eval --immediate --quiet ~/.ssh/winter ~/.ssh/spring ~/.ssh/summer)"
-    systemctl --user import-environment SSH_AUTH_SOCK
-    touch /tmp/keychain-initialized-$UID
-  fi
-  [[ -f ~/.keychain/$HOST-sh ]] && source ~/.keychain/$HOST-sh
-  export SSH_AUTH_SOCK
-
-  load-keys() {
-    eval "$(keychain --eval --immediate --quiet ~/.ssh/winter ~/.ssh/spring ~/.ssh/summer)"
-    systemctl --user import-environment SSH_AUTH_SOCK
-    touch /tmp/keychain-initialized-$UID
-    source ~/.keychain/$HOST-sh 2>/dev/null
-    export SSH_AUTH_SOCK
-    echo "SSH keys loaded"
-  }
-fi
-
-# -----------------------------
 # Env vars
 # -----------------------------
 export PATH="$HOME/.cargo/bin:$HOME/.local/bin:$HOME/.local/share/gem/ruby/3.4.0/bin:$HOME/.mix/escripts:$PATH"
 export EDITOR="micro"
 export GPG_TTY=$(tty)
+export SSH_AUTH_SOCK="$HOME/.1password/agent.sock"
 export DEPLOY="rsync -ciavuP --delete --exclude .git --exclude Bakefile"
 export TERM="xterm"
 export SUDO_ASKPASS="$HOME/.local/bin/sudo-askpass"
@@ -170,7 +149,6 @@ fi
 # Aliases
 # -----------------------------
 # Core tools
-alias ls="ls --color=auto"
 alias lsa="ls -lAh"
 alias grep="grep --color=auto"
 alias rm="rm -r"

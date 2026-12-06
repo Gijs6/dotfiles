@@ -1,5 +1,6 @@
-host: dec
+runner: dec
 base: /home/ggijs/www/files
+rsync: immediate
 
 hosts:
   nov:
@@ -14,3 +15,6 @@ registry:
 - ghcr.io
 
 builder: dec
+
+defaults:
+  dupunk.to: {}

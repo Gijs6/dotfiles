@@ -4,7 +4,7 @@
 [user]
     name = Gijs
     email = gijstenberg@gmail.com
-	signingkey = /home/ggijs/.ssh/spring.pub
+	signingkey = ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEXAKrQaaOtZK1KBz6p5n64klBh2KoP7tTqB2gGWg93s
 
 [commit]
 	gpgSign = true
@@ -79,6 +79,7 @@
 
 [gpg "ssh"]
 	allowedSignersFile = /home/ggijs/.ssh/allowed_signers
+	program = /opt/1Password/op-ssh-sign
 
 [submodule]
 	recurse = true

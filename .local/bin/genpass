@@ -24,12 +24,13 @@ def main():
     parser.add_argument(
         "-c",
         "--charset",
-        choices=["alnum", "ascii", "hex", "safe", "letters", "upper", "lower", "digits"],
         default="safe",
         metavar="TYPE",
         help="character set: alnum (A-Za-z0-9), ascii (all printable), "
         "hex (0-9a-f), safe (bash-safe: A-Za-z0-9_.-,/:), "
-        "letters (A-Za-z), upper (A-Z), lower (a-z), digits (0-9) (default: safe)",
+        "letters (A-Za-z), upper (A-Z), lower (a-z), digits (0-9), "
+        "clear (ABDEFGHNQRTabdefhnqrt2345678), clear-sym (clear + !@#$%%&<>?~), "
+        "or any other string to use its characters as the set (default: safe)",
     )
     parser.add_argument(
         "--no-ambiguous",
@@ -38,26 +39,28 @@ def main():
     )
     args = parser.parse_args()
 
-    if args.charset == "alnum":
-        charset = string.ascii_letters + string.digits
-    elif args.charset == "hex":
-        charset = string.hexdigits.lower()[:16]
-    elif args.charset == "ascii":
-        charset = string.ascii_letters + string.digits + string.punctuation
-    elif args.charset == "letters":
-        charset = string.ascii_letters
-    elif args.charset == "upper":
-        charset = string.ascii_uppercase
-    elif args.charset == "lower":
-        charset = string.ascii_lowercase
-    elif args.charset == "digits":
-        charset = string.digits
-    else:
-        charset = string.ascii_letters + string.digits + "_.-,/:"
+    charsets = {
+        "alnum": string.ascii_letters + string.digits,
+        "hex": string.digits + "abcdef",
+        "ascii": string.ascii_letters + string.digits + string.punctuation,
+        "letters": string.ascii_letters,
+        "upper": string.ascii_uppercase,
+        "lower": string.ascii_lowercase,
+        "digits": string.digits,
+        "safe": string.ascii_letters + string.digits + "_.-,/:",
+        "clear": "ABDEFGHNQRTabdefhnqrt2345678",
+        "clear-sym": "ABDEFGHNQRTabdefhnqrt2345678!@#$%&<>?~",
+    }
+    charset = charsets.get(args.charset)
+    if charset is None:
+        charset = "".join(dict.fromkeys(args.charset))
 
     if args.no_ambiguous:
         ambiguous = "0O1lIS52ZB8"
         charset = "".join(c for c in charset if c not in ambiguous)
+
+    if not charset:
+        parser.error("character set is empty")
 
     print(generate_password(args.length, charset))
 

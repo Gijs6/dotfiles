@@ -2,8 +2,6 @@
 
 export PATH=/usr/local/bin:/usr/bin:/bin
 
-# Source keychain environment to access SSH agent with flower key
-[ -f "$HOME/.keychain/$(uname -n)-sh" ] && . "$HOME/.keychain/$(uname -n)-sh"
 
 today=$(date +"%Y-%m-%d")
 backup_dir="$HOME/atlas-backups"

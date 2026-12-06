@@ -9,8 +9,8 @@
   "WINDOW_BOUNDS": {
     "x": 10,
     "y": 10,
-    "width": 940,
-    "height": 1048
+    "width": 958,
+    "height": 523
   },
   "SKIP_HOST_UPDATE": true,
   "enableLibOpenH264Electron": false,
@@ -18,8 +18,9 @@
   "DESKTOP_TTI_DNSTCP_WARMUP": true,
   "DESKTOP_TTI_EARLY_UPDATE_CHECK": true,
   "DESKTOP_TTI_HTTP_CDT": true,
-  "DESKTOP_TTI_UPDATE_BACKOFF_MAX_MS": 3000,
+  "DESKTOP_TTI_UPDATE_BACKOFF_MAX_MS": 30000,
   "DESKTOP_TTI_REMOVE_V8_CACHE_CLEAR": false,
   "DESKTOP_TTI_SPLASH_USE_WEBP": true,
-  "DESKTOP_TTI_UPDATE_BACKOFF_ALGO": 1
+  "DESKTOP_TTI_UPDATE_BACKOFF_ALGO": 1,
+  "DESKTOP_PERF_KEEP_RENDERER_LOG_FILE_OPEN": true
 }

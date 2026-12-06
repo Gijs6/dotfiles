@@ -46,7 +46,6 @@ inter-font
 iptables-nft
 iwd
 jq
-keychain
 libinput-tools
 libmtp
 libpulse
