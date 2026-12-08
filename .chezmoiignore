@@ -1,0 +1,33 @@
+README.md
+LICENSE
+
+{{ if ne .chezmoi.hostname "december" }}
+graphite
+.local/bin/dec-banner
+{{ end }}
+
+{{ if eq .chezmoi.hostname "december" }}
+pkglist.txt
+.xprofile
+.config/Code
+.config/environment.d
+.config/foot
+.config/kanshi
+.config/mako
+.config/mimeapps.list
+.config/nwg-bar
+.config/pavucontrol.ini
+.config/rofi
+.config/rofimoji.rc
+.config/swappy
+.config/sway
+.config/swaylock
+.config/systemd
+.config/waybar
+.local/bin/backup
+.local/bin/brightness
+.local/bin/mic
+.local/bin/screenshot
+.local/bin/swappy-last
+.local/bin/volume
+{{ end }}

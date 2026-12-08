@@ -204,7 +204,11 @@ fi
 
 # zshrc shortcuts
 alias szrc="source ~/.zshrc"
-alias ezrc="e ~/.zshrc"
+alias ezrc="chezmoi edit --apply ~/.zshrc"
+
+if [[ "$HOST" == "december" ]]; then
+  alias tokenset="docker exec somyesterday somyesterday set-token"
+fi
 
 
 # -----------------------------
@@ -275,3 +279,7 @@ build_prompt() {
 
 setopt PROMPT_SUBST
 PROMPT='$(build_prompt)'
+
+if [ -f /etc/lift/cluster.env ]; then
+  export LIFT_LOCAL=1
+fi

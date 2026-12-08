@@ -1,5 +1,10 @@
+{{ if eq .chezmoi.hostname "december" -}}
+Host *
+  IdentityFile ~/.ssh/newton
+  IdentitiesOnly yes
+{{- else -}}
 WarnWeakCrypto no-pq-kex
- 
+
 Host *
   IdentityFile ~/.ssh/winter
   IdentitiesOnly yes
@@ -16,12 +21,12 @@ Host du
 Host feb
   User gijs
   HostName 100.65.2.1
- 
+
 Host nov
   User ggijs
   HostName 100.113.201.50
   SendEnv TERM
- 
+
 Host gh
   User git
   HostName github.com
@@ -49,3 +54,4 @@ Host aleida
 
 Host *
   IdentityAgent ~/.1password/agent.sock
+{{- end }}

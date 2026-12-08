@@ -28,6 +28,11 @@ faces = " ".join(faces_list)
 
 welcome = f"{WHITE}welcome to {MAGENTA}{HOSTNAME}{RESET}{WHITE}!{RESET}"
 
+BACKUP_UNIT = "graphite-backup.service"
+backup_failed = (
+    subprocess.getoutput(f"systemctl is-failed {BACKUP_UNIT}").strip() == "failed"
+)
+
 lines = [faces, welcome, uptime_line]
 
 max_content_width = max(
@@ -73,3 +78,36 @@ print(center_line("", box_width))
 print(center_line(uptime_line, box_width))
 print(f"{BLUE}+{'-' * (box_width - 2)}+{RESET}")
 print()
+
+if backup_failed:
+    RED_BG = "\033[41;97;1m"
+    state = os.path.expanduser("~/.local/state/graphite")
+
+    def read_state(name):
+        try:
+            with open(os.path.join(state, name)) as f:
+                return f.read().strip()
+        except OSError:
+            return ""
+
+    since = read_state("since") or subprocess.getoutput(
+        f"systemctl show -p InactiveEnterTimestamp --value {BACKUP_UNIT}"
+    ).strip()
+    fails = [l for l in read_state("fails").splitlines() if l.strip()]
+    warn_lines = [
+        "  !!! GRAPHITE BACKUP IS FAILING !!!  ",
+        f"  since: {since or 'unknown'}  ",
+        "",
+    ]
+    warn_lines += [f"  x {l}  " for l in fails] or ["  x no reason recorded  "]
+    warn_lines += [
+        "",
+        f"  logs:  journalctl -u {BACKUP_UNIT} -n 50  ",
+        f"  retry: sudo systemctl start {BACKUP_UNIT}  ",
+    ]
+    warn_width = max(len(l) for l in warn_lines)
+    print(f"{RED_BG}{' ' * warn_width}{RESET}")
+    for l in warn_lines:
+        print(f"{RED_BG}{l.ljust(warn_width)}{RESET}")
+    print(f"{RED_BG}{' ' * warn_width}{RESET}")
+    print()

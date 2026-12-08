@@ -1,15 +1,24 @@
 # Dotfiles
 
-My personal Linux dotfiles, made for Arch/Sway.  
+My personal Linux dotfiles, made for Arch/Sway, managed with [chezmoi](https://www.chezmoi.io).
 
 ## Installation
 
-Clone the repo into `~/.dotfiles`.
-
-### Quick setup
-
 ```bash
-~/.dotfiles/.local/bin/dotfiles setup
+git clone dec:git/dotfiles ~/.dotfiles
+mkdir -p ~/.config/chezmoi
+echo 'sourceDir = "~/.dotfiles"' > ~/.config/chezmoi/chezmoi.toml
+chezmoi apply
 ```
 
-This will create symlinks for all files that are in the `~/.dotfiles` into the appropriate place in `$HOME`.
+## Daily use
+
+```bash
+chezmoi edit --apply ~/.zshrc   # edit a file
+chezmoi re-add                  # take changes made directly in $HOME back into the repo
+chezmoi status                  # what differs between repo and $HOME
+chezmoi update                  # git pull + apply
+chezmoi cd                      # shell in the repo, to commit and push
+```
+
+Per-host differences live in `.chezmoiignore` and `*.tmpl` files, keyed on `.chezmoi.hostname`.

@@ -1,0 +1,128 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+host="dec"
+disk="/mnt/bismuth"
+dir="$disk/graphite/laptop"
+name="laptop-$(date +%Y%m%d_%H%M).tar.gz.gpg"
+part=".$name.part"
+
+ssh "$host" "mountpoint -q '$disk'" || { echo "bismuth not mounted on $host" >&2; exit 1; }
+ssh "$host" "mkdir -p '$dir' && [ ! -e '$dir/$name' ]" || { echo "$dir/$name already exists or can't be created" >&2; exit 1; }
+
+read -rsp "backup password: " pw < /dev/tty; echo
+read -rsp "backup password again: " pw2 < /dev/tty; echo
+if [ -z "$pw" ] || [ "$pw" != "$pw2" ]; then
+    echo "password empty or not the same twice" >&2
+    exit 1
+fi
+unset pw2
+
+sudo -v
+
+meta="$(mktemp -d)"
+trap 'rm -rf "$meta"' EXIT
+mkdir "$meta/packages"
+pacman -Qqen > "$meta/packages/repo.txt"
+pacman -Qqem > "$meta/packages/aur.txt"
+
+mkdir "$meta/vscode"
+for f in settings.json keybindings.json chatLanguageModels.json snippets; do
+    [ -e "$HOME/.config/Code/User/$f" ] && cp -r "$HOME/.config/Code/User/$f" "$meta/vscode/"
+done
+code --list-extensions > "$meta/vscode/extensions.txt"
+
+h="home/ggijs"
+excludes=(
+    "$h/.cache"
+    "$h/.codex"
+    "$h/projects/qd"
+    "$h/projects/other"
+    "$h/projects/archive/geonames"
+    "$h/projects/archive/ckv.gijs6.nl"
+    "$h/projects/design-dump/omslagen"
+    "$h/Pictures/sonycam"
+    "$h/.config/Code"
+    "$h/.config/google-chrome"
+    "$h/.config/Signal"
+    "$h/.config/discord"
+    "$h/.local/share/PrismLauncher"
+    "$h/Android"
+    "$h/.claude"
+    "$h/.config/chromium"
+    "$h/.config/microsoft-edge"
+    "$h/.openmodelica"
+    "$h/.hex"
+    "$h/Downloads"
+    "$h/tmp"
+    "$h/yay"
+    "$h/go"
+    "$h/.npm"
+    "$h/.cargo"
+    "$h/.rustup"
+    "$h/.vscode/extensions"
+    "$h/.local/share/Steam"
+    "$h/.local/share/Trash"
+    "$h/.local/share/mise"
+    "$h/.local/share/wineprefixes"
+    "$h/.local/share/winegui"
+    "$h/.local/share/torbrowser"
+    "$h/.config/chromium-headless"
+    "$h/.config/*/Cache"
+    "$h/.config/*/Code Cache"
+    "$h/.config/*/GPUCache"
+    "$h/.config/*/CachedData"
+    "$h/.config/*/CachedExtensionVSIXs"
+    "$h/.config/*/Service Worker"
+    "$h/.config/*/component_crx_cache"
+    "$h/.config/*/optimization_guide_model_store"
+    "$h/.config/*/DawnCache"
+    "$h/.config/*/DawnGraphiteCache"
+    "$h/.config/*/DawnWebGPUCache"
+    "$h/.config/*/GrShaderCache"
+    "$h/.config/*/ShaderCache"
+    "node_modules"
+    ".venv"
+    ".venvs"
+)
+args=()
+for e in "${excludes[@]}"; do args+=("--exclude=$e"); done
+
+echo "backing up /etc and /$h to $host:$dir/$name"
+start=$SECONDS
+
+set +e
+sudo tar -c --warning=no-file-changed --warning=no-file-removed "${args[@]}" \
+        -C / etc "$h" \
+        -C "$meta" packages vscode \
+    | pv \
+    | gzip -6 \
+    | gpg --batch --pinentry-mode loopback --passphrase-fd 3 \
+        --symmetric --cipher-algo AES256 --compress-algo none -o - 3< <(printf '%s' "$pw") \
+    | tee >(sha256sum | cut -d' ' -f1 > "$meta/sum") \
+    | ssh "$host" "cat > '$dir/$part'"
+status=("${PIPESTATUS[@]}")
+set -e
+unset pw
+
+if [ "${status[0]}" -gt 1 ] || [ "${status[1]}" -ne 0 ] || [ "${status[2]}" -ne 0 ] \
+    || [ "${status[3]}" -ne 0 ] || [ "${status[4]}" -ne 0 ] || [ "${status[5]}" -ne 0 ]; then
+    echo "backup failed (tar ${status[0]}, pv ${status[1]}, gzip ${status[2]}, gpg ${status[3]}, tee ${status[4]}, ssh ${status[5]})" >&2
+    ssh "$host" "rm -f '$dir/$part'"
+    exit 1
+fi
+
+for _ in $(seq 100); do [ -s "$meta/sum" ] && break; sleep 0.1; done
+local_sum="$(cat "$meta/sum")"
+remote_sum="$(ssh "$host" "sha256sum '$dir/$part' | cut -d' ' -f1")"
+if [ -z "$local_sum" ] || [ "$local_sum" != "$remote_sum" ]; then
+    echo "archive on $host doesn't match what was sent, kept as $dir/$part" >&2
+    exit 1
+fi
+
+ssh "$host" "cd '$dir' && mv '$part' '$name' && echo '$remote_sum  $name' > '$name.sha256'"
+
+size=$(ssh "$host" "du -h '$dir/$name' | cut -f1")
+echo "done: $name  $size  $(( (SECONDS - start) / 60 )) min"
+echo "graphite copies it to nov and stack at 05:00"
+echo "restore: gpg -d $name | tar -xz"

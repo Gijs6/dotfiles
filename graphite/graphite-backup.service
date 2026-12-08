@@ -1,0 +1,12 @@
+[Unit]
+Description=graphite backup
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=ggijs
+WorkingDirectory=/home/ggijs/graphite
+ExecStart=/home/ggijs/graphite/main.sh
+TimeoutStartSec=6h
+LoadCredentialEncrypted=stack-pass
