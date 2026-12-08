@@ -29,7 +29,7 @@ def main():
         help="character set: alnum (A-Za-z0-9), ascii (all printable), "
         "hex (0-9a-f), safe (bash-safe: A-Za-z0-9_.-,/:), "
         "letters (A-Za-z), upper (A-Z), lower (a-z), digits (0-9), "
-        "clear (ABDEFGHNQRTabdefhnqrt2345678), clear-sym (clear + !@#$%%&<>?~), "
+        "clear (ABDEFGHNQRTabdefhnqrt2345678), clear-sym (clear + @%%+=), "
         "or any other string to use its characters as the set (default: safe)",
     )
     parser.add_argument(
@@ -49,7 +49,7 @@ def main():
         "digits": string.digits,
         "safe": string.ascii_letters + string.digits + "_.-,/:",
         "clear": "ABDEFGHNQRTabdefhnqrt2345678",
-        "clear-sym": "ABDEFGHNQRTabdefhnqrt2345678!@#$%&<>?~",
+        "clear-sym": "ABDEFGHNQRTabdefhnqrt2345678@%+=",
     }
     charset = charsets.get(args.charset)
     if charset is None:

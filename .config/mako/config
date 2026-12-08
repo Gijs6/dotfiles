@@ -42,6 +42,7 @@ border-color=#3a3d38
 default-timeout=2000
 
 [urgency=normal]
+on-notify=exec pw-play /usr/share/sounds/ocean/stereo/message-new-instant.oga
 border-color=#bd4cbd
 
 [urgency=high]
@@ -49,6 +50,7 @@ border-color=#bd4cbd
 default-timeout=5000
 
 [urgency=critical]
+on-notify=exec pw-play /usr/share/sounds/ocean/stereo/dialog-warning.oga
 border-color=#bd4cbd
 background-color=#0a100d
 border-size=6
@@ -66,17 +68,23 @@ text-color=#3a3d38
 border-color=#358cd3
 actions=1
 
+[app-name=poweralertd]
+on-notify=none
+
+[app-name=discord]
+on-notify=none
+
 [app-name=poweralertd category=power.online]
-on-notify=exec pw-play /usr/share/sounds/freedesktop/stereo/power-plug.oga
+on-notify=exec pw-play /usr/share/sounds/ocean/stereo/power-plug.oga
 
 [app-name=poweralertd category=power.offline]
-on-notify=exec pw-play /usr/share/sounds/freedesktop/stereo/power-unplug.oga
+on-notify=exec pw-play /usr/share/sounds/ocean/stereo/power-unplug.oga
 
 [app-name=poweralertd category=power.low]
-on-notify=exec pw-play /usr/share/sounds/freedesktop/stereo/dialog-warning.oga
+on-notify=exec pw-play /usr/share/sounds/ocean/stereo/battery-low.oga
 
 [app-name=poweralertd category=power.critical]
-on-notify=exec pw-play /usr/share/sounds/freedesktop/stereo/alarm-clock-elapsed.oga
+on-notify=exec pw-play /usr/share/sounds/ocean/stereo/battery-caution.oga
 
 [app-name=poweralertd category=power.action]
-on-notify=exec pw-play /usr/share/sounds/freedesktop/stereo/alarm-clock-elapsed.oga
+on-notify=exec pw-play /usr/share/sounds/ocean/stereo/battery-caution.oga
