@@ -1,0 +1,296 @@
+#!/usr/bin/env bash
+shopt -s extglob
+
+i:serve_flask() {
+  .venv/bin/python app.py
+}
+
+i:serve_static() {
+  local dir="$1"
+  local port="${2:-8000}"
+
+  if [[ -z "$dir" ]]; then
+    echo "Usage: i:serve_static <dir> [port]" >&2
+    return 1
+  fi
+
+  server --dir "$dir" --port "$port"
+}
+
+i:venv() {
+  python3 -m venv .venv
+  .venv/bin/pip install -r requirements.txt
+}
+
+i:npm_install() {
+  npm install
+}
+
+i:vendor() {
+  local src="$1"
+  local dest="${2:-$(basename "$src")}"
+
+  if [[ -z "$src" ]]; then
+    echo "Usage: i:vendor <node_modules-relative-path> [dest-name]" >&2
+    return 1
+  fi
+
+  mkdir -p static/vendor
+  cp "node_modules/$src" "static/vendor/$dest"
+}
+
+i:build_css() {
+  npm run build:css
+}
+
+g:format() {
+  local root="${SRC:-.}" f
+  [ "$root" = "**" ] && root=.
+
+  # Tracked and untracked-but-not-ignored files, so build output, node_modules and .venv are skipped
+  local files=()
+  if git rev-parse --git-dir >/dev/null 2>&1; then
+    while IFS= read -r f; do
+      [ -f "$f" ] && [ ! -L "$f" ] && files+=("$f")
+    done < <(git ls-files -co --exclude-standard -- "$root")
+  else
+    while IFS= read -r f; do
+      files+=("$f")
+    done < <(find "$root" \( -name node_modules -o -name .venv -o -name .git \) -prune -o -type f ! -type l -print)
+  fi
+
+  # prettier handles FORMAT_EXTS, except html when FORMAT_HTML is set (djlint takes that)
+  local exts="${FORMAT_EXTS:-css,js,json,xml}"
+  local py=() toml=() bib=() md=() html=() pretty=() xml=()
+  for f in "${files[@]}"; do
+    case "${f##*.}" in
+      py) py+=("$f") ;;
+      toml) toml+=("$f") ;;
+      bib) bib+=("$f") ;;
+      md) md+=("$f") ;;
+      html) [ -n "${FORMAT_HTML:-}" ] && html+=("$f") ;;
+    esac
+    [[ ",$exts," == *",${f##*.},"* ]] || continue
+    [ "${f##*.}" = html ] && [ -n "${FORMAT_HTML:-}" ] && continue
+    [ "${f##*.}" = xml ] && xml+=("$f") || pretty+=("$f")
+  done
+
+  if [ ${#py[@]} -gt 0 ]; then
+    if command -v ruff >/dev/null 2>&1; then ruff format "${py[@]}"; else echo "format: ruff not installed, skipping Python" >&2; fi
+  fi
+
+  if [ ${#pretty[@]} -gt 0 ]; then
+    if command -v prettier >/dev/null 2>&1; then prettier --write "${pretty[@]}"; else echo "format: prettier not installed, skipping ${exts}" >&2; fi
+  fi
+
+  if [ ${#xml[@]} -gt 0 ]; then
+    local xml_plugin
+    xml_plugin="$(npm root -g 2>/dev/null)/@prettier/plugin-xml/src/plugin.js"
+    if command -v prettier >/dev/null 2>&1 && [ -f "$xml_plugin" ]; then prettier --plugin "$xml_plugin" --write "${xml[@]}"; else echo "format: prettier or @prettier/plugin-xml not installed, skipping XML" >&2; fi
+  fi
+
+  if [ ${#html[@]} -gt 0 ]; then
+    if command -v djlint >/dev/null 2>&1; then djlint --reformat "${html[@]}" || [ $? -eq 1 ]; else echo "format: djlint not installed, skipping HTML" >&2; fi
+  fi
+
+  if [ ${#toml[@]} -gt 0 ]; then
+    if command -v taplo >/dev/null 2>&1; then
+      RUST_LOG=warn taplo fmt -o column_width=999999 -o indent_string='    ' "${toml[@]}"
+    else echo "format: taplo not installed, skipping TOML" >&2; fi
+  fi
+
+  # The input file has to come first, otherwise bibtex-tidy takes it as the value of the first option
+  if [ ${#bib[@]} -gt 0 ]; then
+    if command -v bibtex-tidy >/dev/null 2>&1; then
+      for f in "${bib[@]}"; do
+        bibtex-tidy "$f" --v2 --modify --tab --trailing-commas --no-align --no-blank-lines --no-escape >/dev/null
+      done
+    else echo "format: bibtex-tidy not installed, skipping BibTeX" >&2; fi
+  fi
+
+  if [ ${#md[@]} -gt 0 ] && command -v markdownlint >/dev/null 2>&1; then
+    markdownlint --fix "${md[@]}" || true
+  fi
+}
+
+i:box() {
+  local color=32 title=" $2 " row label url note rowcolor w=0 inner=0 i
+  [ "$1" = good ] || color=31
+  shift 2
+
+  local -a plain=() fancy=()
+  for row in "$@"; do
+    IFS='|' read -r label _ <<<"$row"
+    [ "${#label}" -gt "$w" ] && w="${#label}"
+  done
+  for row in "$@"; do
+    IFS='|' read -r label url note rowcolor <<<"$row"
+    printf -v row "%-${w}s   %s%s" "$label" "$url" "${note:+  ($note)}"
+    plain+=("$row")
+    if [ -n "$rowcolor" ]; then
+      printf -v row '\033[%sm%s\033[0m' "$rowcolor" "$row"
+    else
+      printf -v row "\033[1m%-${w}s\033[0m   \033[1;4;36m%s\033[0m%s" "$label" "$url" "${note:+  \033[2m($note)\033[0m}"
+    fi
+    fancy+=("$row")
+  done
+
+  for row in "${plain[@]}"; do [ "${#row}" -gt "$inner" ] && inner="${#row}"; done
+  inner=$((inner + 2))
+  [ $((${#title} + 4)) -gt "$inner" ] && inner=$((${#title} + 4))
+
+  _box_bar() { local s; printf -v s '%*s' "$1" ''; printf '%s' "${s// /$2}"; }
+
+  printf '\n  \033[%sm┌─\033[1m%s\033[22m%s┐\033[0m\n' "$color" "$title" "$(_box_bar $((inner - 1 - ${#title})) ─)"
+  for i in "${!plain[@]}"; do
+    printf '  \033[%sm│\033[0m %b%s\033[%sm│\033[0m\n' "$color" "${fancy[$i]}" "$(_box_bar $((inner - 1 - ${#plain[$i]})) ' ')" "$color"
+  done
+  printf '  \033[%sm└%s┘\033[0m\n\n' "$color" "$(_box_bar "$inner" ─)"
+}
+
+g:deploy() {
+  local -a rows=() sites=("${SITES[@]:-$(yq .name Liftfile)}")
+  local s
+  for s in "${sites[@]}"; do
+    if [[ $s == *.* ]]; then rows+=("$s|https://$s"); else rows+=("$s"); fi
+  done
+  if lift deploy; then
+    i:box good deployed "${rows[@]}"
+  else
+    i:box bad "not deployed, see the output above" "${rows[@]}"
+    return 1
+  fi
+}
+
+g:dev() {
+  local cdn_dir="${CDN_DIR:-$HOME/projects/aleida/cdn}" cdn_port=7300
+
+  if [ "$(pwd -P)" = "$(cd "$cdn_dir" 2>/dev/null && pwd -P)" ]; then
+    serve "$@"
+    return
+  fi
+
+  if [ -z "${PORT:-}" ]; then
+    echo "dev: no PORT set in $ROOT/Shakefile" >&2
+    return 1
+  fi
+
+  _dev_listening() { (exec 3<>"/dev/tcp/127.0.0.1/$1") 2>/dev/null; }
+
+  local -a serves=("${DEV_SERVES[@]:-$(basename "$ROOT") PORT}")
+  local entry label var public rewrite="" cdn_note="local, started" i
+  local -a labels=() publics=() internals=()
+  for entry in "${serves[@]}"; do
+    read -r label var <<<"$entry"
+    public="${!var}"
+    labels+=("$label")
+    publics+=("$public")
+    internals+=("$((public + 1))")
+    rewrite+="s/(^|[^0-9])$((public + 1))([^0-9]|\$)/\\1$public\\2/g;"
+  done
+
+  for i in "${!publics[@]}"; do
+    for public in "${publics[$i]}" "${internals[$i]}"; do
+      if _dev_listening "$public"; then
+        echo "dev: port $public is already in use, is ${labels[$i]} already running?" >&2
+        return 1
+      fi
+    done
+  done
+
+  trap 'kill $(jobs -p) 2>/dev/null; wait' EXIT
+  trap 'exit 130' INT TERM
+
+  if _dev_listening "$cdn_port"; then
+    cdn_note="local, restarted"
+    fuser -k -TERM "$cdn_port/tcp" >/dev/null 2>&1
+    for i in {1..20}; do _dev_listening "$cdn_port" || break; sleep 0.25; done
+    if _dev_listening "$cdn_port"; then
+      echo "dev: could not stop the cdn on port $cdn_port" >&2
+      return 1
+    fi
+  fi
+  (cd "$cdn_dir" && exec shake serve) >/dev/null 2>&1 &
+
+  (
+    for entry in "${serves[@]}"; do
+      read -r label var <<<"$entry"
+      printf -v "$var" '%s' "$((${!var} + 1))"
+    done
+    export PYTHONUNBUFFERED=1 FORCE_COLOR=1
+    serve "$@" 2>&1
+  ) | sed -u -E "${rewrite}/^npm notice /d" &
+
+  for i in "${!publics[@]}"; do
+    dev-proxy --port "${publics[$i]}" --upstream "${internals[$i]}" --cdn "$cdn_port" &
+  done
+
+  local ready waited=0 started
+  started="$(jobs -rp | wc -l)"
+  while [ "$waited" -lt 240 ]; do
+    ready=1
+    for i in "${!internals[@]}"; do _dev_listening "${internals[$i]}" || ready=0; done
+    [ "$ready" = 1 ] && break
+    [ "$(jobs -rp | wc -l)" -lt "$started" ] && break
+    sleep 0.5
+    waited=$((waited + 1))
+  done
+  local good=1 cdn_color=2
+  for i in "${!publics[@]}"; do
+    { _dev_listening "${internals[$i]}" && _dev_listening "${publics[$i]}"; } || good=0
+  done
+  if ! _dev_listening "$cdn_port"; then
+    cdn_note="not running, check $cdn_dir"
+    cdn_color=31
+  fi
+
+  local -a rows=()
+  for i in "${!labels[@]}"; do rows+=("${labels[$i]}|http://localhost:${publics[$i]}"); done
+  rows+=("cdn|http://localhost:$cdn_port|$cdn_note|$cdn_color")
+
+  if [ "$good" = 1 ]; then
+    i:box good running "${rows[@]}"
+  else
+    i:box bad "not running, see the output above" "${rows[@]}"
+  fi
+
+  wait -n
+}
+
+g:genpass() {
+  python3 -c "from werkzeug.security import generate_password_hash; import sys; print(generate_password_hash(sys.argv[1]))" "$1"
+}
+
+g:publish() {
+  local stashed=0 before after
+  before=$(git rev-parse -q --verify refs/stash || true)
+  git stash push -m "shake-publish"
+  after=$(git rev-parse -q --verify refs/stash || true)
+  [ "$before" != "$after" ] && stashed=1
+
+  # Not g:format/g:deploy, because it uses whatever format/deploy function is used in that project
+  format || true
+  git commit -a -m "Format" || true
+
+  if [ "$stashed" -eq 1 ]; then git stash pop; fi
+
+  git push & deploy & wait
+}
+
+i:version() {
+  local digits=0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ stamp="" minutes count
+
+  if ! git rev-parse -q --verify HEAD >/dev/null; then
+    echo "undefined" > VERSION
+    return
+  fi
+
+  count=$(printf "%04d" "$(git rev-list --count HEAD)")
+  minutes=$(( ($(date -u +%s) - 1735689600) / 60 ))
+  while (( minutes )); do
+    stamp="${digits:minutes%36:1}$stamp"
+    minutes=$(( minutes / 36 ))
+  done
+
+  echo "$count/$stamp" > VERSION
+}
