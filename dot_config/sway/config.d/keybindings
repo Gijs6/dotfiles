@@ -14,15 +14,11 @@ bindsym $mod+f fullscreen
 bindsym $mod+c exec $term
 bindsym $mod+Return exec $term
 bindcode --release 133 exec rofi -show drun
-bindsym $mod+space exec rofi -show combi
-bindsym $mod+Tab exec rofi -show window
-bindsym $mod+x exec rofi -show run -run-command "$term -e {cmd}"
-bindsym $mod+e exec rofi -show filebrowser
 bindsym $mod+equal exec rofi -show calc -no-show-match -no-sort
 bindsym $mod+v exec clipman pick --tool rofi --max-items=50
 bindsym $mod+p exec rofi-code
-bindsym $mod+period exec rofimoji
 bindsym $mod+b exec rofi-bluetooth
+bindsym $mod+w exec rofi -show wifi -iface wlan0
 
 bindsym $mod+l exec swaylock
 bindsym $mod+r exec "killall -q waybar mako kanshi; swaymsg reload; waybar & mako & kanshi &"
@@ -31,4 +27,5 @@ bindsym $mod+a exec startapps
 
 bindsym Print exec screenshot
 bindsym $mod+Shift+s exec screenshot
+bindsym $mod+Shift+c exec hyprpicker -a
 bindsym $mod+o exec swappy-last

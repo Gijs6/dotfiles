@@ -1,5 +1,5 @@
 configuration {
-	modes: "combi,window,drun,run,ssh,filebrowser,calc";
+	modes: "drun,calc";
 /*	font: "mono 12";*/
 	location: 7;
 /*	yoffset: 0;*/
@@ -41,7 +41,6 @@ configuration {
 	auto-select: true;
 /*	parse-hosts: false;*/
 /*	parse-known-hosts: true;*/
-	combi-modes: "window,drun,run";
 /*	matching: "normal";*/
 /*	tokenize: true;*/
 /*	m: "-5";*/
@@ -163,9 +162,9 @@ configuration {
       action: "kb-cancel";
       delay:  0;
   }
-  filebrowser {
-      directories-first: true;
-      sorting-method:    "name";
+  wifi {
+      icon-open: [ "▂▄▆█", "▂▄▆ ", "▂▄  ", "▂   ", "    " ];
+      icon-psk:  [ "▂▄▆█", "▂▄▆ ", "▂▄  ", "▂   ", "    " ];
   }
 }
 

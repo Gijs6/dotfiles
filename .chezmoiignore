@@ -17,7 +17,6 @@ pkglist.txt
 .config/mimeapps.list
 .config/pavucontrol.ini
 .config/rofi
-.config/rofimoji.rc
 .config/swappy
 .config/sway
 .config/swaylock

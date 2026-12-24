@@ -40,6 +40,7 @@ gthumb
 gvfs-mtp
 gvfs-smb
 htop
+hyprpicker
 imagemagick
 intel-ucode
 inter-font
@@ -103,7 +104,7 @@ tailscale
 thunderbird
 rofi
 rofi-code
-rofimoji
+rofi-wifi
 tree
 ttf-google-fonts-git
 visual-studio-code-bin
