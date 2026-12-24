@@ -15,7 +15,6 @@ pkglist.txt
 .config/kanshi
 .config/mako
 .config/mimeapps.list
-.config/nwg-bar
 .config/pavucontrol.ini
 .config/rofi
 .config/rofimoji.rc
@@ -27,7 +26,9 @@ pkglist.txt
 .local/bin/backup
 .local/bin/brightness
 .local/bin/mic
+.local/bin/powermenu
 .local/bin/screenshot
+.local/bin/startapps
 .local/bin/swappy-last
 .local/bin/volume
 {{ end }}

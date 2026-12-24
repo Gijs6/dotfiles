@@ -12,8 +12,12 @@ xwayland enable
 
 exec mako
 exec autotiling
-exec wl-paste -t text --watch clipman store --no-persist
+exec wl-paste -t text --watch clipman store --max-items=50
 exec foot --server
-exec swayidle -w before-sleep 'swaylock -f'
+exec swayidle -w \
+    timeout 300 'swaylock -f' \
+    timeout 600 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
+    before-sleep 'swaylock -f' \
+    lock 'swaylock -f'
 exec /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
 exec poweralertd

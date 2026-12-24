@@ -1,5 +1,3 @@
-output * bg #3d2954 solid_color
-output * bg ~/.config/sway/fallback-bg.png fill
 output * bg /usr/share/backgrounds/bg-03.jpg fill
 
 default_border pixel 1

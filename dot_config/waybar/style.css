@@ -21,34 +21,40 @@ window#waybar {
 }
 
 #workspaces button,
+#custom-weather,
 #cpu,
 #memory,
 #temperature,
 #disk,
 #battery,
+#custom-power-profile,
 #backlight,
 #pulseaudio,
 #custom-microphone,
 #bluetooth,
 #network,
-#custom-tailscale {
+#custom-tailscale,
+#custom-dnd {
     padding: 0 5px;
     color: @white;
     border-top: 3px solid transparent;
     transition: border-top-color 150ms ease-in-out;
 }
 
+#custom-weather,
 #cpu,
 #memory,
 #temperature,
 #disk,
 #battery,
+#custom-power-profile,
 #backlight,
 #pulseaudio,
 #custom-microphone,
 #bluetooth,
 #network,
-#custom-tailscale {
+#custom-tailscale,
+#custom-dnd {
     margin-left: 5px;
 }
 
@@ -122,11 +128,19 @@ window#waybar {
     border-top-color: @red;
 }
 
+#custom-weather {
+    border-top-color: @blue;
+}
+
 #battery {
+    border-top-color: @green;
+}
+
+#battery.warning {
     border-top-color: @yellow;
 }
 
-#battery.critical:not(.charging) {
+#battery.critical {
     border-top-color: @red;
 }
 
@@ -135,7 +149,19 @@ window#waybar {
 }
 
 #battery.charging {
+    border-top-color: @blue;
+}
+
+#custom-power-profile.performance {
+    border-top-color: @yellow;
+}
+
+#custom-power-profile.balanced {
     border-top-color: @green;
+}
+
+#custom-power-profile.power-saver {
+    border-top-color: @blue;
 }
 
 #backlight {
@@ -151,7 +177,8 @@ window#waybar {
     border-top-color: @yellow;
 }
 
-#pulseaudio.critical {
+#pulseaudio.critical,
+#pulseaudio.muted {
     border-top-color: @red;
 }
 
@@ -234,4 +261,12 @@ window#waybar {
 
 #custom-tailscale.unknown {
     border-top-color: @yellow;
+}
+
+#custom-dnd {
+    border-top-color: @green;
+}
+
+#custom-dnd.on {
+    border-top-color: @red;
 }

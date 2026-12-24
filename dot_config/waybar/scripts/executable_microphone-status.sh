@@ -1,22 +1,39 @@
 #!/bin/bash
 
 if ! command -v pactl &> /dev/null; then
-    echo '{"text":"ERR","class":"unavailable","tooltip":"PulseAudio not available"}'
+    echo '{"text":"ERR","class":"unavailable","tooltip":"Microphone: ERROR\nReason: PulseAudio not available"}'
     exit 0
 fi
 
-mute_status=$(pactl get-source-mute @DEFAULT_SOURCE@ 2>/dev/null | awk '{print $2}')
+print_status() {
+    local source mute_status source_desc
+    source=$(pactl get-default-source 2>/dev/null)
 
-if [ $? -ne 0 ]; then
-    echo '{"text":"ERR","class":"error","tooltip":"Failed to get microphone status"}'
-    exit 0
-fi
+    if ! mute_status=$(pactl get-source-mute @DEFAULT_SOURCE@ 2>/dev/null) || [ -z "$source" ]; then
+        echo '{"text":"ERR","class":"error","tooltip":"Microphone: ERROR\nReason: failed to get status"}'
+        return
+    fi
 
-source_info=$(pactl list sources 2>/dev/null | grep -A 20 "Name: $(pactl get-default-source)")
-source_desc=$(echo "$source_info" | grep "Description:" | cut -d: -f2- | xargs)
+    source_desc=$(pactl --format=json list sources 2>/dev/null | jq -r --arg name "$source" '.[] | select(.name == $name) | .description')
 
-if [ "$mute_status" == "yes" ]; then
-    echo "{\"text\":\"MUT\",\"class\":\"muted\",\"tooltip\":\"Microphone: MUTED\\n$source_desc\"}"
-else
-    echo "{\"text\":\"ACT\",\"class\":\"active\",\"tooltip\":\"Microphone: ACTIVE\\n$source_desc\"}"
-fi
+    if [ "${mute_status#Mute: }" == "yes" ]; then
+        jq -nc --arg desc "$source_desc" '{text: "MUT", class: "muted", tooltip: "Microphone: MUTED\nDevice: \($desc)"}'
+    else
+        jq -nc --arg desc "$source_desc" '{text: "ACT", class: "active", tooltip: "Microphone: ACTIVE\nDevice: \($desc)"}'
+    fi
+}
+
+last=""
+emit() {
+    local out
+    out=$(print_status)
+    if [ "$out" != "$last" ]; then
+        echo "$out"
+        last="$out"
+    fi
+}
+
+emit
+pactl subscribe 2>/dev/null | grep --line-buffered -E "on (source|server) " | while read -r _; do
+    emit
+done

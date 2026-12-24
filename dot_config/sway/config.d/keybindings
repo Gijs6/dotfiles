@@ -19,14 +19,15 @@ bindsym $mod+Tab exec rofi -show window
 bindsym $mod+x exec rofi -show run -run-command "$term -e {cmd}"
 bindsym $mod+e exec rofi -show filebrowser
 bindsym $mod+equal exec rofi -show calc -no-show-match -no-sort
-bindsym $mod+v exec clipman pick --tool rofi
+bindsym $mod+v exec clipman pick --tool rofi --max-items=50
 bindsym $mod+p exec rofi-code
 bindsym $mod+period exec rofimoji
 bindsym $mod+b exec rofi-bluetooth
 
 bindsym $mod+l exec swaylock
 bindsym $mod+r exec "killall -q waybar mako kanshi; swaymsg reload; waybar & mako & kanshi &"
-bindsym $mod+Shift+e exec nwg-bar
+bindsym $mod+Shift+e exec powermenu
+bindsym $mod+a exec startapps
 
 bindsym Print exec screenshot
 bindsym $mod+Shift+s exec screenshot

@@ -83,6 +83,7 @@ pipewire-alsa
 pipewire-jack
 pipewire-pulse
 postgresql
+power-profiles-daemon
 prettier
 prismlauncher
 python-ruff
@@ -100,7 +101,6 @@ swaylock
 system-config-printer
 tailscale
 thunderbird
-tlp
 rofi
 rofi-code
 rofimoji

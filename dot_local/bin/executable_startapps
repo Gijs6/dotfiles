@@ -1,0 +1,61 @@
+#!/bin/bash
+# Open the usual apps, each on its own workspace.
+
+apps=(
+  "1|firefox-developer-edition|firefox-developer-edition"
+  "8|chrome-hnpfjngllnobngcgfapefoaidbinmjnm-Default|google-chrome-stable --profile-directory=Default --app-id=hnpfjngllnobngcgfapefoaidbinmjnm"
+  "8|org.mozilla.Thunderbird|thunderbird"
+  "9|discord|discord"
+)
+
+# Stop after this many seconds without a new window.
+timeout=60
+
+# Don't launch everything twice while an earlier run is still watching.
+exec 9> "${XDG_RUNTIME_DIR:-/tmp}/startapps.lock"
+flock -n 9 || exit 0
+
+window_ids() {
+  swaymsg -t get_tree | jq -r --arg id "$1" '
+    .. | objects
+    | select(.type == "con" or .type == "floating_con")
+    | select(.app_id == $id or .window_properties.class == $id)
+    | .id'
+}
+
+declare -A moved
+
+# Move windows of an app that this run hasn't moved yet.
+# Fails if there are none.
+move_new() {
+  local workspace="$1" app_id="$2" id found=1
+  for id in $(window_ids "$app_id"); do
+    [ -n "${moved[$id]}" ] && continue
+    swaymsg -q "[con_id=$id] move container to workspace number $workspace"
+    moved[$id]=1
+    found=0
+  done
+  return $found
+}
+
+launched=()
+for app in "${apps[@]}"; do
+  IFS='|' read -r workspace app_id cmd <<< "$app"
+  if ! move_new "$workspace" "$app_id"; then
+    swaymsg -q "exec $cmd"
+    launched+=("$app")
+  fi
+done
+
+swaymsg -q "workspace number 1"
+
+# Keep watching: some apps open their real window long after the first one,
+# like Discord, which shows an updater first.
+deadline=$((SECONDS + timeout))
+while [ ${#launched[@]} -gt 0 ] && [ $SECONDS -lt $deadline ]; do
+  sleep 0.5
+  for app in "${launched[@]}"; do
+    IFS='|' read -r workspace app_id _ <<< "$app"
+    move_new "$workspace" "$app_id" && deadline=$((SECONDS + timeout))
+  done
+done

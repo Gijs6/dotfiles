@@ -2,7 +2,7 @@
 # Simple volume control.
 
 usage() {
-  echo "Usage: $(basename $0) <percent/+percent/-percent/up/down/off>"
+  echo "Usage: $(basename $0) <percent/+percent/-percent/up/down/off/mute>"
   echo
   exit 0
 }
@@ -30,6 +30,10 @@ set_volume() {
 
     off)
         pactl set-sink-volume @DEFAULT_SINK@ 0
+        ;;
+
+    mute)
+        pactl set-sink-mute @DEFAULT_SINK@ toggle
         ;;
 
     *) # Assume a percent
