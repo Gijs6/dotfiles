@@ -1,5 +1,4 @@
 #!/bin/bash -eu
-# Simple error handling.
 
 CMD="$(cat /proc/$PPID/comm)"
 

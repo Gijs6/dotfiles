@@ -1,5 +1,4 @@
 #!/bin/bash
-# Open the usual apps, each on its own workspace.
 
 apps=(
   "1|firefox-developer-edition|firefox-developer-edition"
@@ -25,8 +24,6 @@ window_ids() {
 
 declare -A moved
 
-# Move windows of an app that this run hasn't moved yet.
-# Fails if there are none.
 move_new() {
   local workspace="$1" app_id="$2" id found=1
   for id in $(window_ids "$app_id"); do

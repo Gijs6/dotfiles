@@ -1,5 +1,4 @@
 #!/bin/sh -eu
-# Simple volume control.
 
 usage() {
   echo "Usage: $(basename $0) <percent/+percent/-percent/up/down/off/mute>"

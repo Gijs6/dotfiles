@@ -19,11 +19,9 @@
     cp = cherry-pick
     fl = push --force-with-lease
 
-    # Use options by default
     blame = blame -w -C -C -C
     stash = stash --all -u
 
-    # More logical names
     undo = reset --soft HEAD~1
     stage = add
     unstage = restore --staged
@@ -32,11 +30,9 @@
 	shit = !git add -A && git commit --amend --no-edit && read -p \"Push to remote? (y/N): \" answer && [ \"$answer\" = \"y\" ] && git push --force-with-lease || true
 	rename = !git commit --amend && read -p \"Push to remote? (y/N): \" answer && [ \"$answer\" = \"y\" ] && git push --force-with-lease || true
 
-    # Remove branches deleted on remote
     pr = !git fetch --all --prune && git branch -vv | grep '\\(origin\\|fork\\|src\\)/.*: gone]' | awk '{print $1}' | xargs git branch -D
     rmbr = branch -D
 
-    # Fancy logs
     h = log --graph --date=default-local --pretty=format:'%C(yellow)%h%C(reset) %C(green)%cd%C(reset) %C(blue)%an%C(reset)%C(red)%d%C(reset) %s'
     ha = h --all
 

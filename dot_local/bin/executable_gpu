@@ -1,7 +1,5 @@
 #!/bin/bash
 
-# GPU management wrapper for EnvyControl
-
 case "$1" in
   intel)
     sudo -A envycontrol -s integrated

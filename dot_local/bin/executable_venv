@@ -1,7 +1,5 @@
 #!/bin/bash
 
-# Python venv wrapper
-
 VENV_DIR=".venv"
 
 case "$1" in

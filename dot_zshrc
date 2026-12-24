@@ -1,7 +1,3 @@
-# -----------------------------
-# -----------------------------
-# Detect OS
-# -----------------------------
 if [[ -f /etc/os-release ]]; then
   source /etc/os-release
   OS_NAME=$ID
@@ -9,22 +5,14 @@ else
   OS_NAME="unknown"
 fi
 
-# -----------------------------
-# Exit if not running interactively, except on host 'december'
-# -----------------------------
 if [[ $- != *i* ]]; then
   return
 fi
 
-# Skip GUI-only stuff unless on host 'december' or FORCE_SOURCE is set
 if [[ "$HOST" != "december" && -z "$DISPLAY" && -z "$WAYLAND_DISPLAY" && -z "$FORCE_SOURCE" ]]; then
   return
 fi
 
-
-# -----------------------------
-# Basic settings and history
-# -----------------------------
 HISTFILE=~/.histfile
 HISTSIZE=1000000
 SAVEHIST=1000000
@@ -39,9 +27,6 @@ setopt auto_pushd pushd_ignore_dups
 unsetopt beep
 bindkey -e
 
-# -----------------------------
-# Zsh completion initialization
-# -----------------------------
 zstyle ':compinstall' filename "$HOME/.zshrc"
 zstyle ':completion:*' menu select
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}' 'r:|[._-]=* r:|=*'
@@ -65,9 +50,6 @@ _killall() {
 }
 compdef _killall killall die
 
-# -----------------------------
-# Env vars
-# -----------------------------
 export PATH="$HOME/.cargo/bin:$HOME/.local/bin:$HOME/.local/share/gem/ruby/3.4.0/bin:$HOME/.mix/escripts:$PATH"
 export EDITOR="micro"
 export GPG_TTY=$(tty)
@@ -106,10 +88,6 @@ export QDENTITY_DB_PARAMS="host=35.233.53.53 \
 export LC_CTYPE=en_GB.UTF-8
 export LC_TIME=nl_NL.UTF-8
 
-# -----------------------------
-# Startup shit
-# -----------------------------
-
 auto_venv() {
   if [[ -f .venv/bin/activate ]]; then
     if [[ -z "$VIRTUAL_ENV" || "$VIRTUAL_ENV" != "$PWD/.venv" ]]; then
@@ -138,17 +116,10 @@ fi
 
 eval "$(direnv hook zsh)"
 
-# -----------------------------
-# Plugins
-# -----------------------------
 if [ -f /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]; then
   source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 fi
 
-# -----------------------------
-# Aliases
-# -----------------------------
-# Core tools
 alias lsa="ls -lAh"
 alias grep="grep --color=auto"
 alias rm="rm -r"
@@ -158,7 +129,6 @@ alias cl="clear"
 alias clip="wl-copy"
 alias die="killall"
 
-# Package management
 if [[ "$OS_NAME" == "arch" ]]; then
   alias gimme="yay -S"
   alias yeet="yay -Rns"
@@ -171,7 +141,6 @@ elif [[ "$OS_NAME" == "ubuntu" ]]; then
   alias peek="apt show"
 fi
 
-# Custom scripts / shortcuts
 alias atlas_backup="$HOME/atlas-backups/atlas-backup.sh"
 alias dcupdate="$gimme discord"
 alias lost="echo '$(whoami)@$HOST:$PWD'"
@@ -185,24 +154,19 @@ if [[ "$OS_NAME" == "ubuntu" ]]; then
   alias rerouter="docker exec router caddy reload --config /etc/caddy/Caddyfile"
 fi
 
-# Python
 alias py="python"
 alias pydepsget="pip install -r requirements.txt"
 alias pydepsdump="pip freeze > requirements.txt"
 
-# Elixir
 alias ex="elixir"
 
-# Networking
 alias pubip="curl -s4 ifconfig.me -w '\n'"
 alias locip="ifconfig | sed -En 's/127.0.0.1//;s/.*inet (addr:)?(([0-9]*\.){3}[0-9]*).*/\2/p'"
 
-# Navigation
 if [[ "$OS_NAME" == "arch" ]]; then
   alias tree="exa --tree"
 fi
 
-# zshrc shortcuts
 alias szrc="source ~/.zshrc"
 alias ezrc="chezmoi edit --apply ~/.zshrc"
 
@@ -210,16 +174,10 @@ if [[ "$HOST" == "december" ]]; then
   alias tokenset="docker exec somyesterday somyesterday set-token"
 fi
 
-
-# -----------------------------
-# Functions
-# -----------------------------
-# Run last command with sudo
 pls() {
   sudo $(fc -ln -1)
 }
 
-# Cat and copy to clipboard
 ccat() {
   cat "$1" | tee >(wl-copy)
 }
@@ -228,7 +186,6 @@ filesize() {
   stat -c%s "$1" | numfmt --to=iec --suffix=B
 }
 
-# Extract archives
 extract() {
   local archive="$1"
   local outdir="${2:-.}"
@@ -256,10 +213,6 @@ extract() {
   esac
 }
 
-
-# -----------------------------
-# Prompt
-# -----------------------------
 prompt_path() {
   [[ $PWD == $HOME* ]] && echo "~${PWD#$HOME}" || echo "$PWD"
 }
