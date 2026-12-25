@@ -24,6 +24,7 @@ pkglist.txt
 .config/systemd
 .config/waybar
 .local/bin/backup
+.local/bin/keysshain
 .local/bin/brightness
 .local/bin/mic
 .local/bin/powermenu

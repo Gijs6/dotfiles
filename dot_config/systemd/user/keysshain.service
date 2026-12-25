@@ -1,0 +1,12 @@
+[Unit]
+Description=Load SSH keys into ssh-agent
+Requires=ssh-agent.service
+After=ssh-agent.service
+
+[Service]
+Type=oneshot
+Environment=SSH_AUTH_SOCK=%t/ssh-agent.socket
+ExecStart=%h/.local/bin/keysshain load
+
+[Install]
+WantedBy=default.target ssh-agent.service

@@ -1,0 +1,125 @@
+#!/usr/bin/env bash
+# Stores SSH key passphrases encrypted with systemd-creds and loads the keys
+# into ssh-agent. Based on Robin's GPG keychain script.
+
+set -euo pipefail
+
+DATA="${XDG_DATA_HOME:-$HOME/.local/share}/keysshain"
+
+die() {
+  echo "keysshain: $*" >&2
+  exit 1
+}
+
+decrypt() {
+  systemd-creds --user --name=keysshain decrypt "$1" -
+}
+
+# ssh-add and ssh-keygen call this script again as their askpass program, so
+# the passphrase never shows up in a process's arguments.
+if [ -n "${KEYSSHAIN_CRED:-}" ]; then
+  # ssh-add keeps asking after a wrong passphrase, so stop at the first retry.
+  case "${1:-}" in "Bad passphrase"*) exit 1 ;; esac
+  decrypt "$KEYSSHAIN_CRED"
+  exit
+fi
+
+usage() {
+  cat <<USAGE
+Usage: keysshain <subcommand>
+
+  init [key...]   Store passphrases, for all keys in ~/.ssh by default.
+  load            Load the stored keys into ssh-agent.
+  list            List the stored keys.
+  forget <key>    Delete a stored passphrase.
+USAGE
+}
+
+with_cred() {
+  KEYSSHAIN_CRED="$1" SSH_ASKPASS="$SELF" SSH_ASKPASS_REQUIRE=force "${@:2}"
+}
+
+check_name() {
+  case "$1" in ""|.*|*/*) die "expected the name of a key in ~/.ssh, got '$1'" ;; esac
+}
+
+init() {
+  local name key tmp passphrase
+
+  if [ "$#" -eq 0 ]; then
+    for key in "$HOME"/.ssh/*.pub; do
+      key="${key%.pub}"
+      [ ! -f "$key" ] || set -- "$@" "${key##*/}"
+    done
+  fi
+
+  mkdir -p "$DATA"
+  chmod 700 "$DATA"
+  tmp="$(mktemp -d "$DATA/.tmp.XXXXXX")"
+  trap "rm -rf -- $(printf '%q' "$tmp")" EXIT
+
+  for name in "$@"; do
+    check_name "$name"
+    key="$HOME/.ssh/$name"
+    [ -f "$key" ] || die "no such key: $key"
+
+    if ssh-keygen -y -P '' -f "$key" >/dev/null 2>&1; then
+      echo "Skipping $name, it has no passphrase."
+      continue
+    fi
+
+    while true; do
+      read -rsp "Passphrase for $name (empty to skip): " passphrase || die "no input"
+      echo
+      [ -n "$passphrase" ] || break
+
+      printf '%s\n' "$passphrase" |
+        systemd-creds --user --name=keysshain encrypt - "$tmp/cred" 2>/dev/null ||
+        die "systemd-creds could not encrypt the passphrase"
+
+      if with_cred "$tmp/cred" ssh-keygen -y -f "$key" >/dev/null 2>&1; then
+        mv -f "$tmp/cred" "$DATA/$name.cred"
+        echo "Stored $name."
+        break
+      fi
+
+      rm -f "$tmp/cred"
+      echo "Incorrect passphrase, try again."
+    done
+    unset passphrase
+  done
+}
+
+load() {
+  local cred name failed=0
+
+  for cred in "$DATA"/*.cred; do
+    [ -f "$cred" ] || continue
+    name="$(basename "$cred" .cred)"
+    with_cred "$cred" ssh-add "$HOME/.ssh/$name" </dev/null || failed=1
+  done
+
+  return "$failed"
+}
+
+list() {
+  local cred
+  for cred in "$DATA"/*.cred; do
+    [ ! -f "$cred" ] || basename "$cred" .cred
+  done
+}
+
+command -v systemd-creds >/dev/null || die "systemd-creds is required"
+SELF="$(realpath "$0")"
+
+case "${1:-}" in
+  ""|-h|--help) usage ;;
+  init) init "${@:2}" ;;
+  load) load ;;
+  list) list ;;
+  forget)
+    check_name "${2:-}"
+    rm -- "$DATA/$2.cred"
+    ;;
+  *) die "unknown subcommand '$1'" ;;
+esac

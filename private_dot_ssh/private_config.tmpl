@@ -53,5 +53,5 @@ Host aleida
   IdentitiesOnly yes
 
 Host *
-  IdentityAgent ~/.1password/agent.sock
+  IdentityAgent /run/user/%i/ssh-agent.socket
 {{- end }}

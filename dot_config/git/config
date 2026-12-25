@@ -75,7 +75,6 @@
 
 [gpg "ssh"]
 	allowedSignersFile = /home/ggijs/.ssh/allowed_signers
-	program = /opt/1Password/op-ssh-sign
 
 [submodule]
 	recurse = true
