@@ -10,6 +10,7 @@ graphite
 {{ if eq .chezmoi.hostname "december" }}
 pkglist.txt
 .xprofile
+.zprofile
 .config/Code
 .config/environment.d
 .config/foot
