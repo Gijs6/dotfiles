@@ -7,6 +7,10 @@
     "modules-center": ["clock"],
     "modules-right": [
         "custom/weather",
+        "cpu",
+        "temperature",
+        "memory",
+        "disk",
         "battery",
         "custom/power-profile",
         "network",
@@ -15,10 +19,6 @@
         "pulseaudio",
         "custom/microphone",
         "backlight",
-        "cpu",
-        "temperature",
-        "memory",
-        "disk",
         "custom/dnd"
     ],
 
