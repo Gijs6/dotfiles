@@ -15,7 +15,10 @@ text-alignment=left
 default-timeout=3000
 ignore-timeout=1
 
-icons=0
+icons=1
+max-icon-size=40
+icon-location=left
+icon-path=/home/ggijs/.config/mako/icons
 progress-color=over #2a303b
 
 markup=1
@@ -29,7 +32,7 @@ group-by=app-name
 layer=overlay
 output=
 
-format=<span color='#7a808c'>󰂚</span><b> %s</b>\n%b
+format=<b>%s</b>\n%b
 
 on-button-left=invoke-default-action
 on-button-middle=dismiss-group
@@ -47,61 +50,7 @@ border-color=#f07178
 default-timeout=8000
 
 [grouped]
-format=<span color='#7a808c'>󰂚</span><b> %s</b> (%g)\n%b
-
-[app-name="firefox-developer-edition"]
-format=<span color='#ff8f40'>󰈹</span><b> %s</b>\n%b
-
-[app-name="firefox-developer-edition" grouped]
-format=<span color='#ff8f40'>󰈹</span><b> %s</b> (%g)\n%b
-
-[app-name="Firefox Developer Edition"]
-format=<span color='#ff8f40'>󰈹</span><b> %s</b>\n%b
-
-[app-name="Firefox Developer Edition" grouped]
-format=<span color='#ff8f40'>󰈹</span><b> %s</b> (%g)\n%b
-
-[app-name="Firefox"]
-format=<span color='#ff8f40'>󰈹</span><b> %s</b>\n%b
-
-[app-name="Firefox" grouped]
-format=<span color='#ff8f40'>󰈹</span><b> %s</b> (%g)\n%b
-
-[app-name="Google Chrome"]
-format=<span color='#e6b450'>󰊯</span><b> %s</b>\n%b
-
-[app-name="Google Chrome" grouped]
-format=<span color='#e6b450'>󰊯</span><b> %s</b> (%g)\n%b
-
-[app-name="discord"]
-format=<span color='#59c2ff'>󰊌</span><b> %s</b>\n%b
-
-[app-name="discord" grouped]
-format=<span color='#59c2ff'>󰊌</span><b> %s</b> (%g)\n%b
-
-[app-name="Thunderbird"]
-format=<span color='#59c2ff'>󰇮</span><b> %s</b>\n%b
-
-[app-name="Thunderbird" grouped]
-format=<span color='#59c2ff'>󰇮</span><b> %s</b> (%g)\n%b
-
-[app-name="Signal"]
-format=<span color='#59c2ff'>󰿌</span><b> %s</b>\n%b
-
-[app-name="Signal" grouped]
-format=<span color='#59c2ff'>󰿌</span><b> %s</b> (%g)\n%b
-
-[app-name="Spotify"]
-format=<span color='#aad94c'>󰓇</span><b> %s</b>\n%b
-
-[app-name="Spotify" grouped]
-format=<span color='#aad94c'>󰓇</span><b> %s</b> (%g)\n%b
-
-[app-name="Steam"]
-format=<span color='#59c2ff'>󰓓</span><b> %s</b>\n%b
-
-[app-name="Steam" grouped]
-format=<span color='#59c2ff'>󰓓</span><b> %s</b> (%g)\n%b
+format=<b>%s</b> (%g)\n%b
 
 [app-name="record"]
 format=<span color='#f07178'>󰑊</span><b> %s</b>\n%b
@@ -120,30 +69,6 @@ format=<span color='#95e6cb'>󱇣</span><b> %s</b>\n%b
 
 [app-name="satty" grouped]
 format=<span color='#95e6cb'>󱇣</span><b> %s</b> (%g)\n%b
-
-[app-name="blueman"]
-format=<span color='#59c2ff'>󰂯</span><b> %s</b>\n%b
-
-[app-name="blueman" grouped]
-format=<span color='#59c2ff'>󰂯</span><b> %s</b> (%g)\n%b
-
-[app-name="KDE Connect"]
-format=<span color='#59c2ff'>󰄡</span><b> %s</b>\n%b
-
-[app-name="KDE Connect" grouped]
-format=<span color='#59c2ff'>󰄡</span><b> %s</b> (%g)\n%b
-
-[app-name="NetworkManager Applet"]
-format=<span color='#59c2ff'>󰖩</span><b> %s</b>\n%b
-
-[app-name="NetworkManager Applet" grouped]
-format=<span color='#59c2ff'>󰖩</span><b> %s</b> (%g)\n%b
-
-[app-name="1Password"]
-format=<span color='#e6b450'>󰌋</span><b> %s</b>\n%b
-
-[app-name="1Password" grouped]
-format=<span color='#e6b450'>󰌋</span><b> %s</b> (%g)\n%b
 
 [app-name="poweralertd"]
 format=<span color='#aad94c'>󰁹</span><b> %s</b>\n%b
@@ -191,6 +116,7 @@ on-notify=none
 invisible=0
 
 [app-name=osd]
+icons=0
 format=%b
 default-timeout=1500
 history=0
