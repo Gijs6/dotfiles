@@ -35,6 +35,7 @@
             "editorGroup.border": "#2a303b",
             "editorGroupHeader.tabsBorder": "#2a303b",
             "menu.border": "#7a808c",
+            "menu.foreground": "#bfbdb6",
             "widget.border": "#7a808c",
             "editorWidget.border": "#7a808c",
             "editorHoverWidget.border": "#7a808c",
