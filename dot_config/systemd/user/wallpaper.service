@@ -1,6 +1,0 @@
-[Unit]
-Description=Set the background of the day
-
-[Service]
-Type=oneshot
-ExecStart=%h/.local/bin/wallpaper

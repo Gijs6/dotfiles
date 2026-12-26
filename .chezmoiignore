@@ -55,5 +55,4 @@ Pictures
 .local/bin/startapps
 .local/bin/edit-last-screenshot
 .local/bin/volume
-.local/bin/wallpaper
 {{ end }}

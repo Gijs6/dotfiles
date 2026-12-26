@@ -18,4 +18,4 @@ bar {
 }
 
 exec waybar
-exec_always wallpaper
+output * bg ~/Pictures/backgrounds-switch/voronoi-neon.png fill
