@@ -1,0 +1,80 @@
+#!/bin/bash
+# Build the Mdi icon theme from ~/.config/app-icons. Run again after installing an app.
+
+set -euo pipefail
+
+version=7.4.47
+config="$HOME/.config/app-icons"
+data="$HOME/.local/share"
+theme="$data/icons/Mdi"
+cache="$HOME/.cache/mdi-$version"
+
+declare -A colors=(
+  [fg]=bfbdb6 [dim]=7a808c [orange]=ff8f40 [yellow]=e6b450 [green]=aad94c
+  [mint]=95e6cb [cyan]=59c2ff [blue]=59c2ff [purple]=d2a6ff [red]=f07178
+)
+
+mkdir -p "$cache" "$theme/scalable/apps" "$data/applications"
+
+cat > "$theme/index.theme" <<INDEX
+[Icon Theme]
+Name=Mdi
+Comment=Material Design icons in Ayu Dark colours
+Inherits=Adwaita,breeze-dark,hicolor
+Directories=scalable/apps
+
+[scalable/apps]
+Size=32
+MinSize=8
+MaxSize=512
+Type=Scalable
+Context=Applications
+INDEX
+
+make_icon() {
+  local name="$1" glyph="$2" color="${colors[$3]}" svg="$cache/$2.svg"
+  if [ ! -s "$svg" ]; then
+    curl -sfL --max-time 20 -o "$svg.part" "https://cdn.jsdelivr.net/npm/@mdi/svg@$version/svg/$glyph.svg" || {
+      echo >&2 "app-icons: could not get '$glyph' for $name"
+      return 0
+    }
+    mv "$svg.part" "$svg"
+  fi
+  sed "s/<path /<path fill=\"#$color\" /" "$svg" > "$theme/scalable/apps/$name.svg"
+}
+
+declare -A known
+while read -r name glyph color; do
+  [ -n "$name" ] || continue
+  make_icon "$name" "$glyph" "$color"
+  known[$name]=1
+done < "$config/map"
+
+# These apps point at an image file, which an icon theme cannot replace.
+while read -r id name; do
+  [ -f "/usr/share/applications/$id" ] || continue
+  sed "s|^Icon=.*|Icon=$name|" "/usr/share/applications/$id" > "$data/applications/$id"
+done < "$config/overrides"
+
+IFS=: read -ra dirs <<< "$data:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
+for dir in "${dirs[@]}"; do
+  for file in "${dir%/}"/applications/*.desktop; do
+    [ -f "$file" ] || continue
+    grep -qE '^(NoDisplay|Hidden)=true' "$file" && continue
+    name=$(grep -m1 '^Icon=' "$file" | cut -d= -f2-) || true
+    case "$name" in
+      ""|/*) continue ;;
+    esac
+    [ -n "${known[$name]:-}" ] && continue
+    known[$name]=1
+    case "$name" in
+      steam_icon_*) make_icon "$name" gamepad-variant blue ;;
+      *)
+        make_icon "$name" application-outline dim
+        echo "No icon chosen for $name, using the neutral one."
+        ;;
+    esac
+  done
+done
+
+touch "$theme"

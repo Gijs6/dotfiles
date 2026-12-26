@@ -1,7 +1,13 @@
 configuration {
 	modes: "drun,calc";
 /*	font: "mono 12";*/
-	location: 7;
+	location: 0;
+	icon-theme: "Mdi";
+	drun-display-format: "{name}";
+	display-drun: "apps";
+	display-calc: "calc";
+	display-window: "windows";
+	display-wifi: "wifi";
 /*	yoffset: 0;*/
 /*	xoffset: 0;*/
 /*	fixed-num-lines: true;*/
@@ -163,8 +169,8 @@ configuration {
       delay:  0;
   }
   wifi {
-      icon-open: [ "▂▄▆█", "▂▄▆ ", "▂▄  ", "▂   ", "    " ];
-      icon-psk:  [ "▂▄▆█", "▂▄▆ ", "▂▄  ", "▂   ", "    " ];
+      icon-open: [ "󰤨", "󰤥", "󰤢", "󰤟", "󰤯" ];
+      icon-psk:  [ "󰤪", "󰤧", "󰤤", "󰤡", "󰤬" ];
   }
 }
 

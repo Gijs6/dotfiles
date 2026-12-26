@@ -1,150 +1,103 @@
 * {
-    black:  #0a100d;
-    white:  #d6d5c9;
-    blue:   #358cd3;
-    purple: #bd4cbd;
-    green:  #12aa59;
-    yellow: #e7c736;
-    red:    #e4403e;
-    gray:   #3a3d38;
+    dark:   #0b0e14;
+    line:   #2a303b;
+    dim:    #7a808c;
+    text:   #bfbdb6;
+    accent: #d2a6ff;
+    error:  #f07178;
 
     background-color: transparent;
-    text-color:       @white;
-    font:             "monospace 13";
+    text-color:       @text;
+    font:             "Adwaita Sans, Material Design Icons 11";
 }
 
 window {
-    background-color: @black;
+    background-color: @dark;
     border:           2px;
-    border-color:     @purple;
+    border-color:     @accent;
     border-radius:    0;
-    width:            800px;
+    width:            640px;
     padding:          0;
-    anchor:           south west;
-    x-offset:         0;
-    y-offset:         0;
+    location:         center;
+    anchor:           center;
 }
 
 mainbox {
-    orientation:      vertical;
-    children:         [ inputbar, listview, modeswitcher ];
-    spacing:          0;
+    orientation: vertical;
+    children:    [ inputbar, message, listview ];
+    spacing:     0;
 }
 
 inputbar {
-    background-color: @black;
-    border:           0 0 2px 0;
-    border-color:     @gray;
-    padding:          8px 12px;
-    spacing:          8px;
-    children:         [ prompt, entry ];
+    border:       0 0 2px 0;
+    border-color: @line;
+    padding:      5px 8px 5px;
+    spacing:      8px;
+    children:     [ prompt, entry ];
 }
 
 prompt {
-    background-color: transparent;
-    text-color:       @purple;
-    padding:          0;
+    text-color: @dim;
 }
 
 entry {
-    background-color: transparent;
-    text-color:       @white;
-    placeholder:      "search...";
-    placeholder-color: @gray;
-    padding:          0;
-    cursor:           text;
+    placeholder:       "search";
+    placeholder-color: @dim;
+    cursor:            text;
+    cursor-color:      @accent;
+    blink:             false;
 }
 
 listview {
-    background-color: @black;
-    lines:            15;
-    columns:          1;
-    scrollbar:        false;
-    padding:          4px 0;
-    spacing:          0;
-    fixed-height:     true;
+    lines:        10;
+    columns:      1;
+    scrollbar:    false;
+    spacing:      0;
+    fixed-height: false;
 }
 
 element {
-    background-color: transparent;
-    padding:          6px 12px;
-    spacing:          8px;
-    border:           0 0 0 3px;
-    border-color:     transparent;
-    orientation:      horizontal;
-    children:         [ element-icon, element-text ];
-}
-
-element selected.normal {
-    background-color: #141b16;
-    border-color:     @purple;
-    text-color:       @white;
-}
-
-element selected.urgent {
-    background-color: #141b16;
-    border-color:     @purple;
-}
-
-element selected.active {
-    background-color: #141b16;
-    border-color:     @blue;
-}
-
-element normal.urgent {
-    text-color: @purple;
-}
-
-element normal.active {
-    text-color: @blue;
+    padding:     0;
+    spacing:     0;
+    orientation: horizontal;
+    children:    [ element-icon, element-text ];
+    cursor:      pointer;
 }
 
 element-icon {
-    background-color: transparent;
-    size:             1.2em;
-    vertical-align:   0.5;
+    size:    14px;
+    padding: 7px 8px;
 }
 
 element-text {
-    background-color: transparent;
-    text-color:       inherit;
-    vertical-align:   0.5;
-    highlight:        bold;
+    padding:        5px 8px 5px;
+    vertical-align: 0.5;
+    highlight:      bold;
+    text-color:     inherit;
 }
 
-modeswitcher {
-    background-color: #141b16;
-    border:           2px 0 0 0;
-    border-color:     @gray;
-    orientation:      horizontal;
-    spacing:          0;
-    expand:           false;
+element selected.normal,
+element selected.urgent,
+element selected.active {
+    background-color: @accent;
+    text-color:       @dark;
 }
 
-button {
-    background-color: transparent;
-    text-color:       @white;
-    padding:          8px 12px;
-    border:           3px 0 0 0;
-    border-color:     transparent;
-    cursor:           pointer;
-    expand:           false;
+element-icon selected {
+    background-color: @line;
 }
 
-button selected {
-    background-color: transparent;
-    text-color:       @purple;
-    border-color:     @purple;
+element normal.urgent,
+element alternate.urgent {
+    text-color: @error;
 }
 
 message {
-    background-color: @black;
-    border:           2px 0 0 0;
-    border-color:     @gray;
-    padding:          6px 12px;
+    border:       0 0 2px 0;
+    border-color: @line;
+    padding:      5px 8px 5px;
 }
 
 textbox {
-    background-color: transparent;
-    text-color:       @yellow;
+    text-color: @text;
 }

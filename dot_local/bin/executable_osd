@@ -1,0 +1,34 @@
+#!/bin/sh
+# Usage: osd <volume|mic|brightness>
+
+glyph_color() { printf '<span color="%s">%s</span> %s' "$2" "$1" "$3"; }
+
+case "${1:-}" in
+  volume)
+    value=$(pactl get-sink-volume @DEFAULT_SINK@ | grep -oE '[0-9]+%' | head -1)
+    if [ "$(pactl get-sink-mute @DEFAULT_SINK@)" = "Mute: yes" ]; then
+      body=$(glyph_color "󰖁" "#f07178" "muted")
+      value=0
+    else
+      body=$(glyph_color "󰕾" "#aad94c" "$value")
+    fi
+    ;;
+  mic)
+    value=0
+    if [ "$(pactl get-source-mute @DEFAULT_SOURCE@)" = "Mute: yes" ]; then
+      body=$(glyph_color "󰍭" "#f07178" "muted")
+    else
+      body=$(glyph_color "󰍬" "#aad94c" "on")
+    fi
+    ;;
+  brightness)
+    value=$(brightnessctl -m | cut -d, -f4)
+    body=$(glyph_color "󰃞" "#aad94c" "$value")
+    ;;
+  *)
+    echo >&2 "Usage: osd <volume|mic|brightness>"
+    exit 1
+    ;;
+esac
+
+notify-send -a osd -h "int:value:${value%\%}" -h string:x-canonical-private-synchronous:osd osd "$body"

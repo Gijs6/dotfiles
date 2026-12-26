@@ -5,17 +5,24 @@ required grim
 required wl-copy
 required wayfreeze
 
-path="$HOME/Pictures/screens/$(date +'%Y-%m-%d-%H%M%S.png')"
+dir="$HOME/Pictures/screens"
+path="$dir/$(date +'%Y-%m-%d-%H%M%S.png')"
+mkdir -p "$dir"
 
 wayfreeze &
 FREEZE_PID=$!
+trap 'kill "$FREEZE_PID" 2>/dev/null || true' EXIT
+trap 'exit 1' HUP INT TERM
 sleep 0.2
 
-slurp | grim -g - - > "$path"
-kill $FREEZE_PID
+# Slurp fails when the selection is cancelled.
+region=$(slurp -b '#0b0e1499' -c '#d2a6ffff' -s '#00000000' -w 2) || exit 0
 
-if [ -s "$path" ]; then
-    wl-copy < "$path"
-else
-    rm "$path"
+if ! grim -g "$region" "$path"; then
+    rm -f "$path"
+    err "Error: could not take screenshot."
+    exit 1
 fi
+
+wl-copy --type image/png < "$path"
+sound screenshot &

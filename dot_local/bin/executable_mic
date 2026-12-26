@@ -10,6 +10,8 @@ usage() {
 
 mic_mode() {
   pactl set-source-mute @DEFAULT_SOURCE@ $1
+  osd mic
+  sound mic &
 }
 
 case ${1:-} in

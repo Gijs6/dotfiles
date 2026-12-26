@@ -1,0 +1,29 @@
+#!/bin/sh
+# Usage: sound <event>
+
+dir=/usr/share/sounds/ocean/stereo
+volume=0.6
+always=
+
+case "${1:-}" in
+  message) file=message-new-instant ;;
+  mail) file=message-new-email ;;
+  warning) file=dialog-warning always=1 ;;
+  volume) file=audio-volume-change ;;
+  mic) file=button-pressed-modifier ;;
+  screenshot) file=button-pressed ;;
+  plug) file=power-plug ;;
+  unplug) file=power-unplug ;;
+  battery-low) file=battery-low always=1 ;;
+  battery-critical) file=battery-caution always=1 ;;
+  *)
+    echo >&2 "Usage: sound <message|mail|warning|volume|mic|screenshot|plug|unplug|battery-low|battery-critical>"
+    exit 1
+    ;;
+esac
+
+if [ -z "$always" ] && makoctl mode 2>/dev/null | grep -qx do-not-disturb; then
+  exit 0
+fi
+
+exec pw-play --volume "$volume" "$dir/$file.oga"

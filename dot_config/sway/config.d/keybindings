@@ -19,6 +19,7 @@ bindsym $mod+v exec clipman pick --tool rofi --max-items=50
 bindsym $mod+p exec rofi-code
 bindsym $mod+b exec rofi-bluetooth
 bindsym $mod+w exec rofi -show wifi -iface wlan0
+bindsym $mod+n exec ~/.config/waybar/scripts/dnd.sh toggle
 
 bindsym $mod+l exec swaylock
 bindsym $mod+r exec "killall -q waybar mako kanshi; swaymsg reload; waybar & mako & kanshi &"
@@ -28,4 +29,4 @@ bindsym $mod+a exec startapps
 bindsym Print exec screenshot
 bindsym $mod+Shift+s exec screenshot
 bindsym $mod+Shift+c exec hyprpicker -a
-bindsym $mod+o exec swappy-last
+bindsym $mod+o exec edit-last-screenshot

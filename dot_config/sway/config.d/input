@@ -3,3 +3,6 @@ input type:touchpad {
     natural_scroll enabled
     drag enabled
 }
+
+bindgesture swipe:right workspace prev
+bindgesture swipe:left workspace next

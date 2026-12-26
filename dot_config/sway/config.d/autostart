@@ -4,7 +4,15 @@ exec kanshi
 
 set $gnome-schema org.gnome.desktop.interface
 exec_always {
-    gsettings set $gnome-schema gtk-theme 'Arc-Dark'
+    gsettings set $gnome-schema gtk-theme 'adw-gtk3-dark'
+    gsettings set $gnome-schema icon-theme 'Mdi'
+    gsettings set $gnome-schema cursor-theme 'Adwaita'
+    gsettings set $gnome-schema cursor-size 24
+    gsettings set org.gnome.desktop.sound theme-name 'ocean'
+    gsettings set $gnome-schema font-name 'Adwaita Sans 11'
+    gsettings set $gnome-schema document-font-name 'Adwaita Sans 11'
+    gsettings set $gnome-schema monospace-font-name 'Noto Sans Mono 11'
+    gsettings set $gnome-schema cursor-blink false
     gsettings set $gnome-schema color-scheme 'prefer-dark'
 }
 

@@ -1,0 +1,8 @@
+{{ if ne .chezmoi.hostname "december" -}}
+#!/bin/sh
+# map: {{ include "dot_config/app-icons/map" | sha256sum }}
+# overrides: {{ include "dot_config/app-icons/overrides" | sha256sum }}
+# script: {{ include "dot_local/bin/executable_app-icons" | sha256sum }}
+fc-cache -f "$HOME/.local/share/fonts"
+"$HOME/.local/bin/app-icons"
+{{ end -}}

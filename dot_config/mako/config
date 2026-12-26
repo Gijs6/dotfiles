@@ -1,13 +1,13 @@
-font=monospace 13
-width=500
-height=150
-background-color=#0a100d
-text-color=#d6d5c9
-border-color=#bd4cbd
+font=Adwaita Sans, Material Design Icons 11
+width=400
+height=160
+background-color=#0b0e14
+text-color=#bfbdb6
+border-color=#7a808c
 border-size=2
 border-radius=0
-padding=20
-margin=10
+padding=8
+margin=0
 outer-margin=0
 anchor=top-right
 text-alignment=left
@@ -15,12 +15,8 @@ text-alignment=left
 default-timeout=3000
 ignore-timeout=1
 
-icons=1
-max-icon-size=64
-icon-location=left
-icon-border-radius=0
-
-progress-color=over #bd4cbd
+icons=0
+progress-color=over #2a303b
 
 markup=1
 actions=1
@@ -28,74 +24,158 @@ history=1
 max-history=20
 max-visible=5
 sort=-time
+group-by=app-name
 
 layer=overlay
 output=
 
-format=<b>%s</b>\n%b
+format=<span color='#7a808c'>󰂚</span><b> %s</b>\n%b
 
 on-button-left=invoke-default-action
+on-button-middle=dismiss-group
 on-button-right=dismiss
 
 [urgency=low]
-border-color=#3a3d38
 default-timeout=2000
 
 [urgency=normal]
-on-notify=exec pw-play /usr/share/sounds/ocean/stereo/message-new-instant.oga
-border-color=#bd4cbd
-
-[urgency=high]
-border-color=#bd4cbd
-default-timeout=5000
+on-notify=exec sound message
 
 [urgency=critical]
-on-notify=exec pw-play /usr/share/sounds/ocean/stereo/dialog-warning.oga
-border-color=#bd4cbd
-background-color=#0a100d
-border-size=6
+on-notify=exec sound warning
+border-color=#f07178
 default-timeout=8000
 
 [grouped]
-format=<b>%s</b> (%g)\n%b
+format=<span color='#7a808c'>󰂚</span><b> %s</b> (%g)\n%b
+
+[app-name="firefox-developer-edition"]
+format=<span color='#ff8f40'>󰈹</span><b> %s</b>\n%b
+
+[app-name="firefox-developer-edition" grouped]
+format=<span color='#ff8f40'>󰈹</span><b> %s</b> (%g)\n%b
+
+[app-name="Firefox Developer Edition"]
+format=<span color='#ff8f40'>󰈹</span><b> %s</b>\n%b
+
+[app-name="Firefox Developer Edition" grouped]
+format=<span color='#ff8f40'>󰈹</span><b> %s</b> (%g)\n%b
+
+[app-name="Firefox"]
+format=<span color='#ff8f40'>󰈹</span><b> %s</b>\n%b
+
+[app-name="Firefox" grouped]
+format=<span color='#ff8f40'>󰈹</span><b> %s</b> (%g)\n%b
+
+[app-name="Google Chrome"]
+format=<span color='#e6b450'>󰊯</span><b> %s</b>\n%b
+
+[app-name="Google Chrome" grouped]
+format=<span color='#e6b450'>󰊯</span><b> %s</b> (%g)\n%b
+
+[app-name="discord"]
+format=<span color='#59c2ff'>󰊌</span><b> %s</b>\n%b
+
+[app-name="discord" grouped]
+format=<span color='#59c2ff'>󰊌</span><b> %s</b> (%g)\n%b
+
+[app-name="Thunderbird"]
+format=<span color='#59c2ff'>󰇮</span><b> %s</b>\n%b
+
+[app-name="Thunderbird" grouped]
+format=<span color='#59c2ff'>󰇮</span><b> %s</b> (%g)\n%b
+
+[app-name="Signal"]
+format=<span color='#59c2ff'>󰿌</span><b> %s</b>\n%b
+
+[app-name="Signal" grouped]
+format=<span color='#59c2ff'>󰿌</span><b> %s</b> (%g)\n%b
+
+[app-name="Spotify"]
+format=<span color='#aad94c'>󰓇</span><b> %s</b>\n%b
+
+[app-name="Spotify" grouped]
+format=<span color='#aad94c'>󰓇</span><b> %s</b> (%g)\n%b
+
+[app-name="Steam"]
+format=<span color='#59c2ff'>󰓓</span><b> %s</b>\n%b
+
+[app-name="Steam" grouped]
+format=<span color='#59c2ff'>󰓓</span><b> %s</b> (%g)\n%b
+
+[app-name="satty"]
+format=<span color='#95e6cb'>󱇣</span><b> %s</b>\n%b
+
+[app-name="satty" grouped]
+format=<span color='#95e6cb'>󱇣</span><b> %s</b> (%g)\n%b
+
+[app-name="blueman"]
+format=<span color='#59c2ff'>󰂯</span><b> %s</b>\n%b
+
+[app-name="blueman" grouped]
+format=<span color='#59c2ff'>󰂯</span><b> %s</b> (%g)\n%b
+
+[app-name="NetworkManager Applet"]
+format=<span color='#59c2ff'>󰖩</span><b> %s</b>\n%b
+
+[app-name="NetworkManager Applet" grouped]
+format=<span color='#59c2ff'>󰖩</span><b> %s</b> (%g)\n%b
+
+[app-name="1Password"]
+format=<span color='#e6b450'>󰌋</span><b> %s</b>\n%b
+
+[app-name="1Password" grouped]
+format=<span color='#e6b450'>󰌋</span><b> %s</b> (%g)\n%b
+
+[app-name="poweralertd"]
+format=<span color='#aad94c'>󰁹</span><b> %s</b>\n%b
+
+[app-name="poweralertd" grouped]
+format=<span color='#aad94c'>󰁹</span><b> %s</b> (%g)\n%b
 
 [hidden]
-format=(%h more notifications)
-border-color=#3a3d38
-text-color=#3a3d38
+format=%h more
+text-color=#7a808c
 
-[actionable]
-border-color=#358cd3
-actions=1
-
-[app-name=poweralertd]
-on-notify=none
+[app-name=Thunderbird]
+on-notify=exec sound mail
 
 [app-name=discord]
 on-notify=none
 
+[app-name=poweralertd]
+on-notify=none
+group-by=none
+
 [app-name=poweralertd category=power.online]
-border-color=#358cd3
-on-notify=exec pw-play /usr/share/sounds/ocean/stereo/power-plug.oga
+on-notify=exec sound plug
 
 [app-name=poweralertd category=power.offline]
-on-notify=exec pw-play /usr/share/sounds/ocean/stereo/power-unplug.oga
+on-notify=exec sound unplug
 
 [app-name=poweralertd category=power.low]
-border-color=#e7c736
-on-notify=exec pw-play /usr/share/sounds/ocean/stereo/battery-low.oga
+border-color=#e6b450
+on-notify=exec sound battery-low
 
 [app-name=poweralertd category=power.critical]
-border-color=#e4403e
-on-notify=exec pw-play /usr/share/sounds/ocean/stereo/battery-caution.oga
+border-color=#f07178
+on-notify=exec sound battery-critical
 
 [app-name=poweralertd category=power.action]
-border-color=#e4403e
-on-notify=exec pw-play /usr/share/sounds/ocean/stereo/battery-caution.oga
+border-color=#f07178
+on-notify=exec sound battery-critical
 
 [mode=do-not-disturb]
 invisible=1
 on-notify=none
 
 [mode=do-not-disturb urgency=critical]
+invisible=0
+
+[app-name=osd]
+format=%b
+default-timeout=1500
+history=0
+group-by=none
+on-notify=none
 invisible=0

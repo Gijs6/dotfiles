@@ -1,0 +1,31 @@
+[general]
+floating-hack = true
+no-window-decoration = true
+resize = { mode = "smart" }
+early-exit = ["all"]
+copy-command = "wl-copy"
+save-after-copy = true
+output-filename = "~/Pictures/screens/%Y-%m-%d-%H%M%S.png"
+initial-tool = "arrow"
+actions-on-enter = ["save-to-clipboard"]
+actions-on-escape = ["exit"]
+brush-smooth-history-size = 5
+
+[style]
+color = 1
+corner-radius = 0
+
+[font]
+family = "Adwaita Sans"
+style = "Regular"
+
+[color-palette]
+palette = [
+    "#f07178ff",
+    "#d2a6ffff",
+    "#59c2ffff",
+    "#aad94cff",
+    "#e6b450ff",
+    "#bfbdb6ff",
+    "#0b0e14ff",
+]

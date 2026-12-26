@@ -65,6 +65,7 @@ case "${1:-}" in
     ;;
   *)
     set_brightness $1
+    osd brightness
     ;;
 esac
 

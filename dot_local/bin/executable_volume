@@ -51,6 +51,8 @@ case "${1:-}" in
     ;;
   *)
     set_volume $1
+    osd volume
+    sound volume &
     ;;
 esac
 

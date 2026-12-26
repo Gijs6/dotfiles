@@ -1,25 +1,36 @@
-color=0a100d
+color=0b0e14
+font=Adwaita Sans
+font-size=15
 
 indicator-radius=100
-indicator-thickness=10
+indicator-thickness=8
 indicator-idle-visible
+indicator-caps-lock
 
-inside-color=0a100d
-inside-clear-color=e7c736
-inside-ver-color=358cd3
-inside-wrong-color=e4403e
+inside-color=0b0e14
+inside-clear-color=0b0e14
+inside-ver-color=0b0e14
+inside-wrong-color=0b0e14
+inside-caps-lock-color=0b0e14
 
-ring-color=3a3d38
-ring-clear-color=e7c736
-ring-ver-color=358cd3
-ring-wrong-color=e4403e
+ring-color=2a303b
+ring-clear-color=e6b450
+ring-ver-color=59c2ff
+ring-wrong-color=f07178
+ring-caps-lock-color=e6b450
 
-key-hl-color=358cd3
-bs-hl-color=bd4cbd
+line-uses-inside
+separator-color=00000000
+
+key-hl-color=d2a6ff
+bs-hl-color=7a808c
+caps-lock-key-hl-color=d2a6ff
+caps-lock-bs-hl-color=7a808c
 
 text-color=00000000
 text-clear-color=00000000
 text-ver-color=00000000
 text-wrong-color=00000000
+text-caps-lock-color=e6b450
 
 show-failed-attempts

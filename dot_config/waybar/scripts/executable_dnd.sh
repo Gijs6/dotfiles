@@ -7,7 +7,7 @@ if [ "$1" == "toggle" ]; then
 fi
 
 if makoctl mode 2>/dev/null | grep -qx do-not-disturb; then
-    echo '{"text":"DND","class":"on","tooltip":"Notifications: PAUSED\nShown: critical only"}'
+    echo '{"text":"<span color=\"#f07178\">󰂛</span>","class":"on","tooltip":"Notifications: paused\nShown: critical only"}'
 else
-    echo '{"text":"NTF","class":"off","tooltip":"Notifications: ON"}'
+    echo '{"text":"","class":"off","tooltip":"Notifications: on"}'
 fi

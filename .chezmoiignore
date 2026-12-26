@@ -1,6 +1,7 @@
 README.md
 LICENSE
 vscode-extensions.txt
+system
 
 {{ if ne .chezmoi.hostname "december" }}
 graphite
@@ -12,25 +13,35 @@ pkglist.txt
 .xprofile
 .zprofile
 .config/Code
+.config/app-icons
+.config/btop
+.config/gtk-3.0
+.config/gtk-4.0
 .config/environment.d
 .config/foot
 .config/kanshi
+.config/kdeglobals
+.local/share/color-schemes
 .config/mako
 .config/mimeapps.list
 .config/pavucontrol.ini
+.config/qt6ct
 .config/rofi
-.config/swappy
+.config/satty
 .config/sway
 .config/swaylock
 .config/systemd
 .config/waybar
+.local/bin/app-icons
 .local/bin/backup
 .local/bin/keysshain
 .local/bin/brightness
 .local/bin/mic
+.local/bin/osd
 .local/bin/powermenu
 .local/bin/screenshot
+.local/bin/sound
 .local/bin/startapps
-.local/bin/swappy-last
+.local/bin/edit-last-screenshot
 .local/bin/volume
 {{ end }}

@@ -1,3 +1,4 @@
+adw-gtk-theme
 arc-gtk-theme
 autotiling
 base
@@ -88,8 +89,10 @@ power-profiles-daemon
 prettier
 prismlauncher
 python-ruff
+qt6ct
 rsync
 rust
+satty
 slurp
 smartmontools
 sof-firmware

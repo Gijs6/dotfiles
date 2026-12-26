@@ -1,11 +1,19 @@
 #!/bin/sh
 
-choice=$(printf 'Lock\nSuspend\nLogout\nReboot\nShutdown\n' | rofi -dmenu -i -p power -no-custom)
+row() { printf '%s\0icon\037power-%s\n' "$1" "$2"; }
+
+choice=$({
+  row Lock lock
+  row Suspend suspend
+  row "Log out" logout
+  row Reboot reboot
+  row "Shut down" shutdown
+} | rofi -dmenu -i -p power -no-custom -show-icons -theme-str 'configuration { auto-select: false; } listview { lines: 5; }')
 
 case "$choice" in
   Lock) swaylock -f ;;
   Suspend) systemctl suspend ;;
-  Logout) swaymsg exit ;;
+  "Log out") swaymsg exit ;;
   Reboot) systemctl reboot ;;
-  Shutdown) systemctl poweroff ;;
+  "Shut down") systemctl poweroff ;;
 esac

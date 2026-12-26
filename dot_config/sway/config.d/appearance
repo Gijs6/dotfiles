@@ -1,12 +1,18 @@
-output * bg /usr/share/backgrounds/bg-03.jpg fill
+output * bg $wallpaper fill
+seat * xcursor_theme Adwaita 24
 
-default_border pixel 1
+font pango:Adwaita Sans 11
+default_border pixel 2
+default_floating_border pixel 2
+gaps inner $gap
 
 default_orientation auto
 workspace_layout default
 
-client.focused          $magenta  $magenta  $black    $magenta
-client.unfocused        $gray     $black    $white    $gray
+client.focused          $accent $accent $dark $accent $accent
+client.focused_inactive $line   $dark   $text $line   $line
+client.unfocused        $line   $dark   $dim  $line   $line
+client.urgent           $error  $error  $dark $error  $error
 
 bar {
   mode invisible
