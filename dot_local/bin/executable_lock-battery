@@ -1,0 +1,21 @@
+#!/bin/sh
+
+for battery in /sys/class/power_supply/BAT*; do
+  [ -r "$battery/capacity" ] || exit 0
+  break
+done
+
+level=$(cat "$battery/capacity")
+icon=󰁹
+case "$(cat "$battery/status")" in
+  Charging) color=#aad94c icon=󰂄 ;;
+  Discharging) color=#d2a6ff ;;
+  *) color=#aad94c icon=󰚥 ;;
+esac
+
+if [ "$icon" = 󰁹 ]; then
+  [ "$level" -le 25 ] && color=#e6b450
+  [ "$level" -le 10 ] && color=#f07178
+fi
+
+printf '<span foreground="%s">%s</span> <span foreground="#bfbdb6">%02d%%</span>\n' "$color" "$icon" "$level"

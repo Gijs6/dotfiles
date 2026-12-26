@@ -11,7 +11,7 @@ choice=$({
 } | rofi -dmenu -i -p power -no-custom -show-icons -theme-str 'configuration { auto-select: false; } listview { lines: 5; }')
 
 case "$choice" in
-  Lock) swaylock -f ;;
+  Lock) lock ;;
   Suspend) systemctl suspend ;;
   "Log out") swaymsg exit ;;
   Reboot) systemctl reboot ;;

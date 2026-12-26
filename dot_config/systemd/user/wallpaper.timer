@@ -1,0 +1,9 @@
+[Unit]
+Description=Change the background every day
+
+[Timer]
+OnCalendar=daily
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target

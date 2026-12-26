@@ -10,6 +10,7 @@ graphite
 
 {{ if eq .chezmoi.hostname "december" }}
 pkglist.txt
+Pictures
 .xprofile
 .zprofile
 .config/Code
@@ -20,6 +21,7 @@ pkglist.txt
 .config/gtk-4.0
 .config/environment.d
 .config/foot
+.config/hypr
 .config/kanshi
 .config/kdeglobals
 .local/share/applications
@@ -40,13 +42,18 @@ pkglist.txt
 .local/bin/keysshain
 .local/bin/brightness
 .local/bin/clipboard
+.local/bin/lock
+.local/bin/lock-battery
 .local/bin/mic
 .local/bin/osd
 .local/bin/powermenu
 .local/bin/record
 .local/bin/screenshot
+.local/bin/shortcuts
 .local/bin/sound
+.local/bin/sound-output
 .local/bin/startapps
 .local/bin/edit-last-screenshot
 .local/bin/volume
+.local/bin/wallpaper
 {{ end }}

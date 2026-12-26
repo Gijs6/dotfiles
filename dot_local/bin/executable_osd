@@ -1,5 +1,4 @@
 #!/bin/sh
-# Usage: osd <volume|mic|brightness>
 
 glyph_color() { printf '<span color="%s">%s</span> %s' "$2" "$1" "$3"; }
 
@@ -24,6 +23,10 @@ case "${1:-}" in
   brightness)
     value=$(brightnessctl -m | cut -d, -f4 | sed 's/^.%/0&/')
     body=$(glyph_color "󰃞" "#aad94c" "$value")
+    ;;
+  output)
+    notify-send -a osd -h string:x-canonical-private-synchronous:osd osd "$(glyph_color "󰓃" "#aad94c" "$2")"
+    exit
     ;;
   *)
     echo >&2 "Usage: osd <volume|mic|brightness>"

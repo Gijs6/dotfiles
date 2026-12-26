@@ -1,5 +1,4 @@
 #!/bin/bash
-# Build the Mdi icon theme from ~/.config/app-icons. Run again after installing an app.
 
 set -euo pipefail
 
@@ -50,7 +49,6 @@ while read -r name glyph color; do
   known[$name]=1
 done < "$config/map"
 
-# These apps point at an image file, which an icon theme cannot replace.
 while read -r id name; do
   [ -f "/usr/share/applications/$id" ] || continue
   sed "s|^Icon=.*|Icon=$name|" "/usr/share/applications/$id" > "$data/applications/$id"

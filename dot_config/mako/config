@@ -109,6 +109,12 @@ format=<span color='#f07178'>󰑊</span><b> %s</b>\n%b
 [app-name="record" grouped]
 format=<span color='#f07178'>󰑊</span><b> %s</b> (%g)\n%b
 
+[app-name="hyprpicker"]
+format=<span color='#7a808c'>󰈊</span><b> %s</b>\n%b
+
+[app-name="hyprpicker" grouped]
+format=<span color='#7a808c'>󰈊</span><b> %s</b> (%g)\n%b
+
 [app-name="satty"]
 format=<span color='#95e6cb'>󱇣</span><b> %s</b>\n%b
 

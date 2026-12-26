@@ -29,11 +29,11 @@ exec wl-paste -t image --watch cliphist -max-items 50 store
 exec wl-clip-persist --clipboard regular --all-mime-type-regex '(?i)^(?!x-kde-passwordManagerHint).+'
 exec foot --server
 exec swayidle -w \
-    timeout 300 '[ -e $XDG_RUNTIME_DIR/awake ] || swaylock -f' \
+    timeout 300 '[ -e $XDG_RUNTIME_DIR/awake ] || lock' \
     timeout 600 '[ -e $XDG_RUNTIME_DIR/awake ] || swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
     timeout 900 '[ -e $XDG_RUNTIME_DIR/awake ] || systemctl suspend' \
-    before-sleep 'swaylock -f' \
-    lock 'swaylock -f'
+    before-sleep 'lock' \
+    lock 'lock'
 exec /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
 exec poweralertd
 exec kdeconnectd

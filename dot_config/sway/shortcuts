@@ -1,0 +1,50 @@
+swipe:right Previous workspace
+swipe:left Next workspace
+$mod+Left Focus left
+$mod+Down Focus down
+$mod+Up Focus up
+$mod+Right Focus right
+$mod+Shift+Left Move window left
+$mod+Shift+Down Move window down
+$mod+Shift+Up Move window up
+$mod+Shift+Right Move window right
+$mod+q Close window
+$mod+f Fullscreen
+$mod+c Terminal
+$mod+Return Terminal
+133 Launcher
+$mod+equal Calculator
+$mod+v Clipboard history
+$mod+p Open a project
+$mod+b Bluetooth
+$mod+w Wi-Fi
+$mod+s Sound output
+$mod+n Do not disturb
+$mod+i Stay awake
+$mod+slash Shortcut overview
+$mod+l Lock screen
+$mod+r Reload the desktop
+$mod+Shift+e Power menu
+$mod+a Start my apps
+Print Screenshot
+$mod+Shift+s Screenshot
+$mod+Shift+r Record the screen, or stop
+$mod+Shift+c Pick a colour
+$mod+o Edit the last screenshot
+XF86AudioRaiseVolume Volume up
+XF86AudioLowerVolume Volume down
+XF86AudioMute Mute sound
+XF86AudioMicMute Mute microphone
+XF86MonBrightnessUp Brightness up
+XF86MonBrightnessDown Brightness down
+XF86AudioPlay Play or pause
+XF86AudioPause Pause
+XF86AudioNext Next track
+XF86AudioPrev Previous track
+$mod+bracketleft Previous track
+$mod+bracketright Next track
+$mod+backslash Play or pause
+$mod+1 Go to workspace 1-9
+$mod+Shift+1 Move window to workspace 1-9
+$mod+Control+Left Move workspace to the left screen
+$mod+Control+Right Move workspace to the right screen

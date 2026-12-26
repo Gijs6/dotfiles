@@ -1,0 +1,38 @@
+#!/bin/sh
+
+current=$(pactl get-default-sink)
+
+screens=$(for file in /proc/asound/card*/eld*; do
+  [ -r "$file" ] || continue
+  card=${file#/proc/asound/card}
+  awk -v card="${card%%/*}" -v pin="${file##*.}" '
+    $1 == "monitor_present" { present = $2 }
+    $1 == "monitor_name" { sub(/^monitor_name[ \t]+/, ""); name = $0 }
+    END { if (present == 1) print card ":" pin "\t" name }' "$file"
+done)
+
+list=$(pactl -f json list sinks | jq -r --arg screens "$screens" '
+  ($screens | split("\n") | map(select(. != "") | split("\t") | {(.[0]): .[1]}) | add // {}) as $screens
+  | [.[] | . as $sink
+    | (first(.ports[] | select(.name == $sink.active_port)) // {}) as $port
+    | {"3": "0", "7": "1", "8": "2", "9": "3"}[.properties["alsa.device"] // ""] as $pin
+    | if .properties["device.bus"] == "bluetooth" then [0, .name, .description, "output-headphones"]
+      elif (.name | test("pro-output")) then
+        ((.properties["alsa.card"] // "") + ":" + ($pin // "")) as $id
+        | if $screens | has($id) then [3, .name, ($screens[$id] | if . == "" then "External screen" else . end), "output-screen"] else empty end
+      elif $port.availability == "not available" then empty
+      elif $port.type == "Speaker" then [1, .name, "Laptop speakers", "output-speakers"]
+      elif $port.type == "HDMI" then [3, .name, (.properties["node.nick"] // "External screen"), "output-screen"]
+      elif ($port.type // "" | test("Head")) then [2, .name, "Headphones", "output-headphones"]
+      else [2, .name, .description, "output-speakers"] end]
+  | sort | .[] | .[1:] | @tsv')
+
+active=$(printf '%s\n' "$list" | awk -F '\t' -v current="$current" '$1 == current { print NR - 1 }')
+
+row=$(printf '%s\n' "$list" | awk -F '\t' '{ printf "%s%cicon%c%s\n", $2, 0, 31, $3 }' | \
+  rofi -dmenu -i -p "sound output" -no-custom -show-icons -format i ${active:+-a "$active" -selected-row "$active"} \
+    -theme-str 'configuration { auto-select: false; }' \
+    -theme-str "listview { lines: $(printf '%s\n' "$list" | wc -l); }") || exit 0
+
+choice=$(printf '%s\n' "$list" | sed -n "$((row + 1))p")
+pactl set-default-sink "$(printf '%s' "$choice" | cut -f1)" && osd output "$(printf '%s' "$choice" | cut -f2)"

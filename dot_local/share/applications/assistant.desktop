@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=Qt Assistant
+Exec=assistant6
+NoDisplay=true

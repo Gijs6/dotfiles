@@ -87,6 +87,11 @@ element-icon selected {
     background-color: @line;
 }
 
+element normal.active,
+element alternate.active {
+    text-color: @accent;
+}
+
 element normal.urgent,
 element alternate.urgent {
     text-color: @error;

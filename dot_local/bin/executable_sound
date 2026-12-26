@@ -1,5 +1,4 @@
 #!/bin/sh
-# Usage: sound <event>
 
 dir=/usr/share/sounds/ocean/stereo
 volume=0.6

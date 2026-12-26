@@ -19,10 +19,12 @@ bindsym $mod+v exec clipboard
 bindsym $mod+p exec rofi-code
 bindsym $mod+b exec rofi-bluetooth
 bindsym $mod+w exec rofi -show wifi -iface wlan0
+bindsym $mod+s exec sound-output
 bindsym $mod+n exec ~/.config/waybar/scripts/dnd.sh toggle
 bindsym $mod+i exec ~/.config/waybar/scripts/awake.sh toggle
 
-bindsym $mod+l exec swaylock
+bindsym $mod+slash exec shortcuts
+bindsym $mod+l exec lock
 bindsym $mod+r exec "killall -q waybar mako kanshi; swaymsg reload; waybar & mako & kanshi &"
 bindsym $mod+Shift+e exec powermenu
 bindsym $mod+a exec startapps
@@ -30,5 +32,5 @@ bindsym $mod+a exec startapps
 bindsym Print exec screenshot
 bindsym $mod+Shift+s exec screenshot
 bindsym $mod+Shift+r exec record
-bindsym $mod+Shift+c exec hyprpicker -a
+bindsym $mod+Shift+c exec 'c=$(hyprpicker -a -l) && notify-send -a hyprpicker "$c" "<span color=\"$c\">󰝤</span> Copied"'
 bindsym $mod+o exec edit-last-screenshot

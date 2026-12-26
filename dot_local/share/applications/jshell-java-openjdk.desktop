@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=OpenJDK Java 27 Shell
+Exec=/usr/lib/jvm/java-27-openjdk/bin/jshell
+NoDisplay=true

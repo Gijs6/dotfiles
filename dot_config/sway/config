@@ -10,6 +10,5 @@ set $accent   #d2a6ff
 set $error    #f07178
 
 set $gap 0
-set $wallpaper /usr/share/backgrounds/bg-03.jpg
 
 include ~/.config/sway/config.d/*

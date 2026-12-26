@@ -1,0 +1,35 @@
+#!/bin/sh
+
+list=$(cat ~/.config/sway/shortcuts ~/.config/sway/config.d/* | awk '
+  !/^bind/ { if (NF > 1) { key = $1; $1 = ""; names[key] = substr($0, 2) } next }
+  /^(bindsym|bindcode|bindgesture) / {
+    n = 2
+    while ($n ~ /^--/) n++
+    key = $n
+    if (!(key in names)) next
+    text = names[key]
+    command = $0
+    sub(/^[a-z]+ +(--[a-z-]+ +)*[^ ]+ +/, "", command)
+    if (text ~ /1-9$/) { sub(/1$/, "1-9", key); command = "nop" }
+    if ($1 == "bindcode" && key == "133") key = "Super"
+    gsub(/\$mod/, "Super", key)
+    sub(/^swipe:/, "Swipe ", key)
+    sub(/^XF86Audio/, "", key); sub(/^XF86Mon/, "", key)
+    sub(/RaiseVolume/, "Volume up", key); sub(/LowerVolume/, "Volume down", key)
+    sub(/^MicMute/, "Mic mute", key)
+    sub(/BrightnessUp/, "Brightness up", key); sub(/BrightnessDown/, "Brightness down", key)
+    sub(/Control/, "Ctrl", key); sub(/Return/, "Enter", key)
+    sub(/bracketleft/, "[", key); sub(/bracketright/, "]", key)
+    sub(/backslash/, "\\", key); sub(/slash/, "/", key); sub(/equal/, "=", key)
+    if (key ~ /\+[a-z]$/) key = substr(key, 1, length(key) - 1) toupper(substr(key, length(key)))
+    gsub(/\+/, " + ", key)
+    print text "\t" key "\t" command
+  }')
+
+row=$(printf '%s\n' "$list" | cut -f1,2 | rofi -dmenu -i -p shortcuts -no-custom -no-show-icons -format i \
+  -theme-str 'configuration { auto-select: false; }' \
+  -theme-str 'listview { lines: 16; }' \
+  -theme-str 'element { children: [ element-text ]; }' \
+  -theme-str 'element-text { tab-stops: [ 400px ]; }') || exit 0
+
+swaymsg -q -- "$(printf '%s\n' "$list" | sed -n "$((row + 1))p" | cut -f3-)"

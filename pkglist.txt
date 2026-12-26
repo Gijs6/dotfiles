@@ -43,6 +43,7 @@ gvfs-mtp
 gvfs-smb
 gwenview
 htop
+hyprlock
 hyprpicker
 imagemagick
 intel-ucode

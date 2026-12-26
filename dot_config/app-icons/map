@@ -78,6 +78,9 @@ designer pencil-ruler blue
 qdbusviewer connection blue
 vkcube cube-outline red
 vkcubepp cube-outline red
+output-speakers speaker green
+output-headphones headphones green
+output-screen monitor-speaker green
 power-lock lock blue
 power-suspend sleep cyan
 power-logout logout mint

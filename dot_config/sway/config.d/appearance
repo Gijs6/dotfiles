@@ -1,4 +1,3 @@
-output * bg $wallpaper fill
 seat * xcursor_theme Adwaita 24
 
 font pango:Adwaita Sans 11
@@ -19,3 +18,4 @@ bar {
 }
 
 exec waybar
+exec_always wallpaper
