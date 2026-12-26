@@ -13,6 +13,10 @@ exec_always {
     gsettings set $gnome-schema document-font-name 'Adwaita Sans 11'
     gsettings set $gnome-schema monospace-font-name 'Noto Sans Mono 11'
     gsettings set $gnome-schema cursor-blink false
+    gsettings set org.x.editor.preferences.editor scheme 'ayu-dark'
+    gsettings set org.x.editor.preferences.editor prefer-dark-theme true
+    gsettings set org.x.editor.preferences.editor use-default-font false
+    gsettings set org.x.editor.preferences.editor editor-font 'Noto Sans Mono 10.5'
     gsettings set $gnome-schema color-scheme 'prefer-dark'
 }
 
@@ -20,12 +24,16 @@ xwayland enable
 
 exec mako
 exec autotiling
-exec wl-paste -t text --watch clipman store --max-items=50
+exec wl-paste -t text --watch cliphist -max-items 50 store
+exec wl-paste -t image --watch cliphist -max-items 50 store
+exec wl-clip-persist --clipboard regular --all-mime-type-regex '(?i)^(?!x-kde-passwordManagerHint).+'
 exec foot --server
 exec swayidle -w \
-    timeout 300 'swaylock -f' \
-    timeout 600 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
+    timeout 300 '[ -e $XDG_RUNTIME_DIR/awake ] || swaylock -f' \
+    timeout 600 '[ -e $XDG_RUNTIME_DIR/awake ] || swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
+    timeout 900 '[ -e $XDG_RUNTIME_DIR/awake ] || systemctl suspend' \
     before-sleep 'swaylock -f' \
     lock 'swaylock -f'
 exec /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
 exec poweralertd
+exec kdeconnectd

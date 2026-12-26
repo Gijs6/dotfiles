@@ -1,0 +1,39 @@
+#!/bin/sh
+
+thumbs=$XDG_RUNTIME_DIR/clipboard
+mkdir -p "$thumbs"
+chmod 700 "$thumbs"
+
+rows() {
+  cliphist list | while IFS="$(printf '\t')" read -r id text; do
+    case "$text" in
+      "[[ binary data "*" "[0-9]*x[0-9]*" ]]")
+        [ -s "$thumbs/$id" ] || printf '%s\t' "$id" | cliphist decode > "$thumbs/$id"
+        size=${text% ]]}
+        printf '%s\tImage %s\0icon\037%s\n' "$id" "${size##* }" "$thumbs/$id"
+        ;;
+      *) printf '%s\t%s\n' "$id" "$text" ;;
+    esac
+  done
+}
+
+for thumb in "$thumbs"/*; do
+  [ -e "$thumb" ] || continue
+  cliphist list | grep -q "^${thumb##*/}	" || rm -f "$thumb"
+done
+
+while :; do
+  choice=$(rows | rofi -dmenu -i -p clipboard -no-custom -show-icons -display-columns 2 \
+    -kb-delete-entry '' -kb-custom-1 'Shift+Delete' \
+    -theme-str 'configuration { auto-select: false; }' \
+    -theme-str 'mainbox { children: [ inputbar, body ]; }' \
+    -theme-str 'body { orientation: horizontal; children: [ listview, icon-current-entry ]; }' \
+    -theme-str 'listview { fixed-height: true; }' \
+    -theme-str 'element { children: [ element-text ]; }' \
+    -theme-str 'icon-current-entry { size: 240px; padding: 8px; expand: false; }')
+  case $? in
+    0) printf '%s' "$choice" | cliphist decode | wl-copy; exit ;;
+    10) printf '%s' "$choice" | cliphist delete ;;
+    *) exit ;;
+  esac
+done

@@ -103,6 +103,12 @@ format=<span color='#59c2ff'>󰓓</span><b> %s</b>\n%b
 [app-name="Steam" grouped]
 format=<span color='#59c2ff'>󰓓</span><b> %s</b> (%g)\n%b
 
+[app-name="record"]
+format=<span color='#f07178'>󰑊</span><b> %s</b>\n%b
+
+[app-name="record" grouped]
+format=<span color='#f07178'>󰑊</span><b> %s</b> (%g)\n%b
+
 [app-name="satty"]
 format=<span color='#95e6cb'>󱇣</span><b> %s</b>\n%b
 
@@ -114,6 +120,12 @@ format=<span color='#59c2ff'>󰂯</span><b> %s</b>\n%b
 
 [app-name="blueman" grouped]
 format=<span color='#59c2ff'>󰂯</span><b> %s</b> (%g)\n%b
+
+[app-name="KDE Connect"]
+format=<span color='#59c2ff'>󰄡</span><b> %s</b>\n%b
+
+[app-name="KDE Connect" grouped]
+format=<span color='#59c2ff'>󰄡</span><b> %s</b> (%g)\n%b
 
 [app-name="NetworkManager Applet"]
 format=<span color='#59c2ff'>󰖩</span><b> %s</b>\n%b

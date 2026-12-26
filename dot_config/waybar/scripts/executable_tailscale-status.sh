@@ -19,7 +19,7 @@ if [ "$backend_state" == "Running" ]; then
     hostname=$(echo "$status" | jq -r '.Self.HostName')
     tailnet=$(echo "$status" | jq -r '.CurrentTailnet.Name // "unknown"')
     account=$(echo "$status" | jq -r '.User[(.Self.UserID | tostring)].LoginName // "unknown"')
-    peer_count=$(echo "$status" | jq '.Peer | length')
+    peer_count=$(echo "$status" | jq -r '[.Peer[]? | select((.Tags // []) | index("tag:mullvad-exit-node") | not)] | "\(map(select(.Online)) | length) of \(length) online"')
     exit_node_name=$(echo "$status" | jq -r '.Peer | to_entries[] | select(.value.ExitNode == true) | .value.HostName // "Unknown"')
 
     tooltip="Tailscale: connected\nTailnet: $tailnet\nAccount: $account\nHostname: $hostname\nIP: $self_ip\nPeers: $peer_count"

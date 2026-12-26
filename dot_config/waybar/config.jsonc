@@ -12,6 +12,8 @@
         "clock"
     ],
     "modules-right": [
+        "custom/recording",
+        "custom/awake",
         "custom/dnd",
         "custom/power-profile",
         "cpu",
@@ -36,40 +38,40 @@
         "tooltip": false
     },
     "cpu": {
-        "format": "<span color='#aad94c'>󰘚</span> {usage}%",
-        "tooltip-format": "CPU usage: {usage}%\nFrequency: {avg_frequency} GHz\nLoad: {load}",
+        "format": "<span color='#aad94c'>󰘚</span> {usage:02}%",
+        "tooltip-format": "CPU usage: {usage:02}%\nFrequency: {avg_frequency} GHz\nLoad: {load}",
         "interval": 2,
         "states": {
             "warning": 70,
             "critical": 90
         },
-        "format-warning": "<span color='#e6b450'>󰘚</span> {usage}%",
-        "format-critical": "<span color='#f07178'>󰘚 {usage}%</span>"
+        "format-warning": "<span color='#e6b450'>󰘚</span> {usage:02}%",
+        "format-critical": "<span color='#f07178'>󰘚 {usage:02}%</span>"
     },
     "temperature": {
         "hwmon-path-abs": "/sys/devices/platform/coretemp.0/hwmon",
         "input-filename": "temp1_input",
-        "format": "<span color='#aad94c'>󰔏</span> {temperatureC}°C",
+        "format": "<span color='#aad94c'>󰔏</span> {temperatureC:02}°C",
         "critical-threshold": 80,
         "interval": 2,
-        "tooltip-format": "CPU temperature: {temperatureC}°C",
-        "format-warning": "<span color='#e6b450'>󰔏</span> {temperatureC}°C",
-        "format-critical": "<span color='#f07178'>󰔏 {temperatureC}°C</span>",
+        "tooltip-format": "CPU temperature: {temperatureC:02}°C",
+        "format-warning": "<span color='#e6b450'>󰔏</span> {temperatureC:02}°C",
+        "format-critical": "<span color='#f07178'>󰔏 {temperatureC:02}°C</span>",
         "warning-threshold": 70
     },
     "memory": {
-        "format": "<span color='#aad94c'>󰍛</span> {percentage}%",
-        "tooltip-format": "Memory usage: {percentage}%\nUsed: {used:0.1f} GB / {total:0.1f} GB\nSwap: {swapUsed:0.1f} GB / {swapTotal:0.1f} GB",
+        "format": "<span color='#aad94c'>󰍛</span> {percentage:02}%",
+        "tooltip-format": "Memory usage: {percentage:02}%\nUsed: {used:0.1f} GB / {total:0.1f} GB\nSwap: {swapUsed:0.1f} GB / {swapTotal:0.1f} GB",
         "interval": 2,
         "states": {
             "warning": 70,
             "critical": 90
         },
-        "format-warning": "<span color='#e6b450'>󰍛</span> {percentage}%",
-        "format-critical": "<span color='#f07178'>󰍛 {percentage}%</span>"
+        "format-warning": "<span color='#e6b450'>󰍛</span> {percentage:02}%",
+        "format-critical": "<span color='#f07178'>󰍛 {percentage:02}%</span>"
     },
     "disk": {
-        "format": "<span color='#aad94c'>󰋊</span> {percentage_used}%",
+        "format": "<span color='#aad94c'>󰋊</span> {percentage_used:02}%",
         "paths": [
             "/"
         ],
@@ -78,46 +80,47 @@
             "warning": 80,
             "critical": 90
         },
-        "tooltip-format": "Disk usage: {percentage_used}%\nUsed: {specific_used:0.1f} GB / {specific_total:0.1f} GB\nPath: {path}",
+        "tooltip-format": "Disk usage: {percentage_used:02}%\nUsed: {specific_used:0.1f} GB / {specific_total:0.1f} GB\nPath: {path}",
         "unit": "GB",
-        "format-warning": "<span color='#e6b450'>󰋊</span> {percentage_used}%",
-        "format-critical": "<span color='#f07178'>󰋊 {percentage_used}%</span>"
+        "format-warning": "<span color='#e6b450'>󰋊</span> {percentage_used:02}%",
+        "format-critical": "<span color='#f07178'>󰋊 {percentage_used:02}%</span>"
     },
     "battery": {
-        "format": "<span color='#aad94c'>󰁹</span> {capacity}%",
+        "format": "<span color='#aad94c'>󰁹</span> {capacity:02}%",
         "states": {
             "warning": 25,
             "critical": 10
         },
         "interval": 60,
-        "tooltip-format": "Battery charge: {capacity}%\nTime remaining: {time}\nPower: {power:0.1f} W",
-        "format-warning": "<span color='#e6b450'>󰁹</span> {capacity}%",
-        "format-critical": "<span color='#f07178'>󰁹 {capacity}%</span>",
-        "format-discharging-warning": "<span color='#e6b450'>󰁹</span> {capacity}%",
-        "format-discharging-critical": "<span color='#f07178'>󰁹 {capacity}%</span>",
-        "format-charging": "<span color='#aad94c'>󰂄</span> {capacity}%",
-        "format-plugged": "<span color='#aad94c'>󰚥</span> {capacity}%",
-        "format-full": "<span color='#aad94c'>󰚥</span> {capacity}%",
+        "tooltip-format": "Battery charge: {capacity:02}%\nTime remaining: {time}\nPower: {power:0.1f} W",
+        "format-warning": "<span color='#e6b450'>󰁹</span> {capacity:02}%",
+        "format-critical": "<span color='#f07178'>󰁹 {capacity:02}%</span>",
+        "format-discharging": "<span color='#d2a6ff'>󰁹</span> {capacity:02}%",
+        "format-discharging-warning": "<span color='#e6b450'>󰁹</span> {capacity:02}%",
+        "format-discharging-critical": "<span color='#f07178'>󰁹 {capacity:02}%</span>",
+        "format-charging": "<span color='#aad94c'>󰂄</span> {capacity:02}%",
+        "format-plugged": "<span color='#aad94c'>󰚥</span> {capacity:02}%",
+        "format-full": "<span color='#aad94c'>󰚥</span> {capacity:02}%",
         "format-time": "{H}h{m}m",
         "on-click": "~/.config/waybar/scripts/power-profile.sh next"
     },
     "backlight": {
-        "format": "<span color='#aad94c'>󰃞</span> {percent}%",
-        "tooltip-format": "Screen brightness: {percent}%"
+        "format": "<span color='#aad94c'>󰃞</span> {percent:02}%",
+        "tooltip-format": "Screen brightness: {percent:02}%"
     },
     "pulseaudio": {
-        "format": "<span color='#aad94c'>󰕾</span> {volume}%",
+        "format": "<span color='#aad94c'>󰕾</span> {volume:02}%",
         "format-muted": "<span color='#f07178'>󰖁</span> muted",
         "format-bluetooth-muted": "<span color='#f07178'>󰖁</span> muted",
         "on-click": "volume mute",
-        "tooltip-format": "Speaker volume: {volume}%\nDevice: {desc}",
+        "tooltip-format": "Speaker volume: {volume:02}%\nDevice: {desc}",
         "on-click-right": "pavucontrol"
     },
     "bluetooth": {
         "format": "<span color='#aad94c'>󰂯</span>",
         "format-on": "<span color='#aad94c'>󰂯</span>",
         "format-off": "<span color='#7a808c'>󰂲</span>",
-        "format-connected": "<span color='#aad94c'>󰂱</span>",
+        "format-connected": "<span color='#d2a6ff'>󰂱</span>",
         "format-disabled": "<span color='#7a808c'>󰂲</span>",
         "format-no-controller": "<span color='#f07178'>󰂲</span>",
         "tooltip-format": "Bluetooth: on\nController: {controller_alias}\nDevices: {num_connections}",
@@ -176,5 +179,21 @@
         "format": "{title}",
         "max-length": 40,
         "tooltip": false
+    },
+    "custom/recording": {
+        "exec": "~/.config/waybar/scripts/recording.sh",
+        "interval": "once",
+        "signal": 9,
+        "return-type": "json",
+        "tooltip": true,
+        "on-click": "record"
+    },
+    "custom/awake": {
+        "exec": "~/.config/waybar/scripts/awake.sh",
+        "interval": "once",
+        "signal": 10,
+        "return-type": "json",
+        "tooltip": true,
+        "on-click": "~/.config/waybar/scripts/awake.sh toggle"
     }
 }

@@ -55,7 +55,6 @@ export EDITOR="micro"
 export GPG_TTY=$(tty)
 export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.socket"
 export DEPLOY="rsync -ciavuP --delete --exclude .git --exclude Bakefile"
-export TERM="xterm"
 export SUDO_ASKPASS="$HOME/.local/bin/sudo-askpass"
 
 export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"

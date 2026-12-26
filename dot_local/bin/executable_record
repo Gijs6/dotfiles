@@ -1,0 +1,42 @@
+#!/bin/sh
+# Usage: record, once to start and once more to stop
+
+state=$XDG_RUNTIME_DIR/recording
+
+if [ -s "$state" ] && kill -INT "$(cut -d' ' -f1 "$state")" 2>/dev/null; then
+  exit 0
+fi
+
+pgrep -x slurp > /dev/null && exit 0
+
+dir=$HOME/Videos/screens
+path=$dir/$(date +'%Y-%m-%d-%H%M%S.mp4')
+mkdir -p "$dir"
+
+windows=$(swaymsg -t get_tree | jq -r '.. | objects | select(.pid? and .visible?) | .rect | "\(.x),\(.y) \(.width)x\(.height)"')
+region=$(printf '%s\n' "$windows" | slurp -o -b '#0b0e1499' -c '#d2a6ffff' -s '#00000000' -w 2 -f '%x %y %w %h') || exit 0
+
+# H.264 needs an even width and height.
+geometry=$(echo "$region" | awk '{ printf "%d,%d %dx%d", $1, $2, $3 - $3 % 2, $4 - $4 % 2 }')
+
+wf-recorder -y -g "$geometry" -x yuv420p -p color_range=tv --audio="$(pactl get-default-sink).monitor" -f "$path" > "$state.log" 2>&1 &
+pid=$!
+echo "$pid $(date +%s)" > "$state"
+trap 'kill -INT "$pid" 2>/dev/null' HUP INT TERM
+
+while kill -0 "$pid" 2>/dev/null; do
+  pkill -RTMIN+9 -x waybar
+  sleep 1
+done
+wait "$pid"
+rm -f "$state"
+pkill -RTMIN+9 -x waybar
+
+if ! ffprobe -v error "$path" 2>/dev/null; then
+  notify-send -a record -u critical "Recording failed" "Details: $state.log"
+  exit 1
+fi
+
+printf 'file://%s\r\n' "$path" | wl-copy --type text/uri-list
+[ "$(notify-send -a record -A default=Open "Recording saved" "Copied, click to open")" = default ] && exec xdg-open "$path"
+exit 0
