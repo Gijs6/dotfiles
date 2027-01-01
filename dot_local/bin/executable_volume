@@ -16,7 +16,9 @@ set_volume() {
 
     up)
         current=$(get_volume)
-        if [ "$current" -lt 150 ]; then
+        if [ "$(pactl get-sink-mute @DEFAULT_SINK@)" = "Mute: yes" ]; then
+          pactl set-sink-mute @DEFAULT_SINK@ 0
+        elif [ "$current" -lt 150 ]; then
           new=$((current + step))
           [ "$new" -gt 150 ] && new=150
           pactl set-sink-volume @DEFAULT_SINK@ $new%
