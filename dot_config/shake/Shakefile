@@ -47,7 +47,6 @@ g:format() {
   local root="${SRC:-.}" f
   [ "$root" = "**" ] && root=.
 
-  # Tracked and untracked-but-not-ignored files, so build output, node_modules and .venv are skipped
   local files=()
   if git rev-parse --git-dir >/dev/null 2>&1; then
     while IFS= read -r f; do
@@ -59,7 +58,6 @@ g:format() {
     done < <(find "$root" \( -name node_modules -o -name .venv -o -name .git \) -prune -o -type f ! -type l -print)
   fi
 
-  # prettier handles FORMAT_EXTS, except html when FORMAT_HTML is set (djlint takes that)
   local exts="${FORMAT_EXTS:-css,js,json,xml}"
   local py=() toml=() bib=() md=() html=() pretty=() xml=()
   for f in "${files[@]}"; do
@@ -99,7 +97,6 @@ g:format() {
     else echo "format: taplo not installed, skipping TOML" >&2; fi
   fi
 
-  # The input file has to come first, otherwise bibtex-tidy takes it as the value of the first option
   if [ ${#bib[@]} -gt 0 ]; then
     if command -v bibtex-tidy >/dev/null 2>&1; then
       for f in "${bib[@]}"; do
@@ -268,7 +265,6 @@ g:publish() {
   after=$(git rev-parse -q --verify refs/stash || true)
   [ "$before" != "$after" ] && stashed=1
 
-  # Not g:format/g:deploy, because it uses whatever format/deploy function is used in that project
   format || true
   git commit -a -m "Format" || true
 

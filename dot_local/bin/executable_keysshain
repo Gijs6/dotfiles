@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
-# Stores SSH key passphrases encrypted with systemd-creds and loads the keys
-# into ssh-agent. Based on Robin's GPG keychain script.
+# Based on Robin's GPG keychain script.
 
 set -euo pipefail
 
@@ -15,10 +14,7 @@ decrypt() {
   systemd-creds --user --name=keysshain decrypt "$1" -
 }
 
-# ssh-add and ssh-keygen call this script again as their askpass program, so
-# the passphrase never shows up in a process's arguments.
 if [ -n "${KEYSSHAIN_CRED:-}" ]; then
-  # ssh-add keeps asking after a wrong passphrase, so stop at the first retry.
   case "${1:-}" in "Bad passphrase"*) exit 1 ;; esac
   decrypt "$KEYSSHAIN_CRED"
   exit

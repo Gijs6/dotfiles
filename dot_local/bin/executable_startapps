@@ -7,10 +7,8 @@ apps=(
   "9|discord|discord"
 )
 
-# Stop after this many seconds without a new window.
 timeout=60
 
-# Don't launch everything twice while an earlier run is still watching.
 exec 9> "${XDG_RUNTIME_DIR:-/tmp}/startapps.lock"
 flock -n 9 || exit 0
 
@@ -46,8 +44,6 @@ done
 
 swaymsg -q "workspace number 1"
 
-# Keep watching: some apps open their real window long after the first one,
-# like Discord, which shows an updater first.
 deadline=$((SECONDS + timeout))
 while [ ${#launched[@]} -gt 0 ] && [ $SECONDS -lt $deadline ]; do
   sleep 0.5
