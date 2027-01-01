@@ -20,6 +20,7 @@ bindsym $mod+p exec rofi-code
 bindsym $mod+b exec rofi-bluetooth
 bindsym $mod+w exec rofi -show wifi -iface wlan0
 bindsym $mod+s exec sound-output
+bindsym $mod+m exec sound-input
 bindsym $mod+n exec ~/.config/waybar/scripts/dnd.sh toggle
 bindsym $mod+i exec ~/.config/waybar/scripts/awake.sh toggle
 

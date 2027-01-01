@@ -51,6 +51,7 @@ Pictures
 .local/bin/screenshot
 .local/bin/shortcuts
 .local/bin/sound
+.local/bin/sound-input
 .local/bin/sound-output
 .local/bin/startapps
 .local/bin/edit-last-screenshot

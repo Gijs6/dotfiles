@@ -19,6 +19,7 @@ $mod+p Open a project
 $mod+b Bluetooth
 $mod+w Wi-Fi
 $mod+s Sound output
+$mod+m Sound input
 $mod+n Do not disturb
 $mod+i Stay awake
 $mod+slash Shortcut overview

@@ -1,0 +1,28 @@
+#!/bin/sh
+
+current=$(pactl get-default-source)
+
+list=$(pactl -f json list sources | jq -r '
+  [.[] | select((.monitor_source // "") == "" and .properties["device.class"] != "monitor") | . as $source
+    | (first(.ports[] | select(.name == $source.active_port)) // {}) as $port
+    | if .properties["device.bus"] == "bluetooth" then [0, .name, .description, "input-headset"]
+      elif $port.availability == "not available" then empty
+      elif $port.description == "Digital Microphone" then [1, .name, "Laptop microphone", "input-microphone"]
+      elif $port.description == "Stereo Microphone" then [2, .name, "Headset microphone", "input-headset"]
+      else [2, .name, .description, "input-microphone"] end]
+  | sort | .[] | .[1:] | @tsv')
+
+if [ -z "$list" ]; then
+  notify-send "No microphone found"
+  exit 1
+fi
+
+active=$(printf '%s\n' "$list" | awk -F '\t' -v current="$current" '$1 == current { print NR - 1 }')
+
+row=$(printf '%s\n' "$list" | awk -F '\t' '{ printf "%s%cicon%c%s\n", $2, 0, 31, $3 }' | \
+  rofi -dmenu -i -p "sound input" -no-custom -show-icons -format i ${active:+-a "$active" -selected-row "$active"} \
+    -theme-str 'configuration { auto-select: false; }' \
+    -theme-str "listview { lines: $(printf '%s\n' "$list" | wc -l); }") || exit 0
+
+choice=$(printf '%s\n' "$list" | sed -n "$((row + 1))p")
+pactl set-default-source "$(printf '%s' "$choice" | cut -f1)" && osd input "$(printf '%s' "$choice" | cut -f2)"

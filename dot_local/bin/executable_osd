@@ -28,6 +28,10 @@ case "${1:-}" in
     notify-send -a osd -h string:x-canonical-private-synchronous:osd osd "$(glyph_color "󰓃" "#aad94c" "$2")"
     exit
     ;;
+  input)
+    notify-send -a osd -h string:x-canonical-private-synchronous:osd osd "$(glyph_color "󰍬" "#aad94c" "$2")"
+    exit
+    ;;
   *)
     echo >&2 "Usage: osd <volume|mic|brightness>"
     exit 1

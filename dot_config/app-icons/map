@@ -81,6 +81,8 @@ vkcubepp cube-outline red
 output-speakers speaker green
 output-headphones headphones green
 output-screen monitor-speaker green
+input-microphone microphone green
+input-headset headset green
 power-lock lock blue
 power-suspend sleep cyan
 power-logout logout mint
