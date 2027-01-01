@@ -14,7 +14,7 @@ bindsym $mod+f fullscreen
 bindsym $mod+c exec $term
 bindsym $mod+Return exec $term
 bindcode --release 133 exec rofi -show drun
-bindsym $mod+equal exec rofi -show calc -no-show-match -no-sort
+bindsym $mod+equal exec rofi -show calc -no-show-match -no-sort -theme-str 'window { location: south west; anchor: south west; }'
 bindsym $mod+v exec clipboard
 bindsym $mod+p exec rofi-code
 bindsym $mod+b exec rofi-bluetooth
