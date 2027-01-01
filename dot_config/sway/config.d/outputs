@@ -1,2 +1,2 @@
 bindswitch --reload --locked lid:on exec ~/.config/sway/lid-handler.sh
-bindswitch --reload --locked lid:off exec swaymsg output eDP-1 enable
+bindswitch --reload --locked lid:off exec ~/.config/sway/wake-outputs.sh
